@@ -41,16 +41,23 @@ h2 { color: var(--strong); font-size: 1rem; }
 button { color: inherit; }
 
 .site-header {
+  border-bottom: 1px solid var(--frame-border);
+  background: var(--surface);
+}
+
+.site-header-content, .layout {
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.5vw, 3.2rem);
+}
+
+.site-header-content {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 1520px;
-  padding: 1.15rem clamp(1rem, 3.5vw, 3.2rem);
-  margin: auto;
-  border-bottom: 1px solid var(--frame-border);
-  background: var(--surface);
+  padding-block: 1.15rem;
 }
 
 .brand { display: flex; align-items: center; gap: .9rem; }
@@ -68,11 +75,7 @@ button { color: inherit; }
 }
 .brand-note { color: var(--muted); font-size: .875rem; }
 
-.layout {
-  max-width: 1520px;
-  padding: 1.3rem clamp(1rem, 3.5vw, 3.2rem) 1.5rem;
-  margin: auto;
-}
+.layout { padding-block: 1.3rem 1.5rem; }
 .act-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
 :is(.act-tab, .guide-topic, .button, .step-status) {
   --frame-cut: .7rem;
@@ -676,8 +679,8 @@ dialog::backdrop { background: #000000b8; }
 }
 
 @media (max-width: 720px) {
-  .site-header, .layout { padding-left: .8rem; padding-right: .8rem; }
-  .site-header { row-gap: .55rem; }
+  .site-header-content, .layout { padding-inline: .8rem; }
+  .site-header-content { row-gap: .55rem; }
   .brand { gap: .65rem; }
   .brand-name { font-size: 1.35rem; }
   .brand-mark { width: 2.25rem; height: 2.25rem; }
