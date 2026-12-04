@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { acts, findPosition, nextPosition, startingStep, summaryId } from '../site/data/campaign.js';
+import { navigation } from '../site/data/navigation.js';
 import { tips } from '../site/data/tips.js';
 import {
   completeStep, newRun, readProgress, rewardTotals, setActCompleted,
@@ -17,6 +18,7 @@ function memoryStorage(initial) {
 
 test('every step and reward has a unique ID and each reference resolves', () => {
   const ids = new Set();
+  const usedMaps = new Set();
   for (const act of acts) {
     const positions = [...act.steps.map(({ id }) => id), summaryId(act)];
     for (const [index, step] of act.steps.entries()) {
@@ -24,6 +26,11 @@ test('every step and reward has a unique ID and each reference resolves', () => 
       ids.add(step.id);
       assert.equal(nextPosition(findPosition(step.id)), positions[index + 1]);
       if (step.tip) assert.ok(tips[step.tip]);
+      if (act.number === 1) assert.ok(step.navigation, `${step.name} is missing navigation guidance`);
+      if (step.navigation) {
+        assert.ok(navigation[step.navigation]?.sources.length);
+        usedMaps.add(step.navigation);
+      }
     }
     for (const reward of act.rewards) {
       assert.ok(!ids.has(reward.id));
@@ -31,6 +38,7 @@ test('every step and reward has a unique ID and each reference resolves', () => 
       assert.equal(findPosition(reward.step)?.act, act);
     }
   }
+  assert.deepEqual([...usedMaps].sort(), Object.keys(navigation).sort());
 });
 
 test('step and reward marks are restored on a later visit', () => {

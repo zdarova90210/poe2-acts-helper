@@ -4,6 +4,17 @@
 
 ## Текстовые маршруты и прокачка
 
+### Графические ориентиры акта I
+
+Сверены по источникам 4 декабря 2026 года для **0.5.5h**, обычного прохождения кампании новым персонажем. Версия сверена по [официальному разделу патчноутов GGG](https://www.pathofexile.com/forum/view-forum/2212). Для **1.0** требуется повторная сверка.
+
+- Схемы отражают подтверждённое устройство маршрута и практические признаки местности. Варианты углов, наличие заграждений и точное размещение входов учитывают процедурную генерацию. Источники указаны у каждой схемы.
+- Гайд Lolcohol обновлён 23 мая 2026 года, до выхода 0.5. Его карты использованы как источник примеров после сверки с более поздними описаниями. [Карты акта I — Lolcohol](https://mobalytics.gg/poe-2/guides/campaign-layout-act-1), [прохождение от 1 декабря — GuyThatDies](https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies), [наблюдения от 20 ноября — 茶由良](https://note.com/poe2_tyayura/n/n47039e452d2b?hl=en), [квесты и связи зон — PoE2DB](https://poe2db.tw/Act_1).
+- Для Hunting Grounds подтверждены внешний обход как ориентир, след крови к The Crowbell, указатель на дороге к Ogham и саранча после ритуала к Freythorn. В показе GGG назван Ogham Village как направление, ближайший переход по карте ведёт в Ogham Farmlands. Порядок точек на схеме условный. [Раздел с картой и скриншотами Lolcohol](https://mobalytics.gg/poe-2/guides/campaign-layout-act-1#250f36c7-25b5-4e44-a274-06201779b74d-hunting-grounds-10), [расшифровка показа GGG, 2:08:28–2:09:13](https://www.twitchtranscripts.com/channel/pathofexile/2766483788#:~:text=For%20example%2C%20Hunting%20Grounds), [связи зон — PoE2DB](https://poe2db.tw/Act_1).
+- В Freythorn старый гайд описывает саранчу, а оба более свежих прохождения — тёмные следы после завершённых ритуалов. Подсказка опирается на более свежие описания. [Lolcohol — Freythorn](https://mobalytics.gg/poe-2/guides/campaign-layout-act-1#f1c6e4a7-e254-488e-b6ca-8096130882c0-freythorn-11), [GuyThatDies — следы тьмы](https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies#:~:text=follow%20the%20trails%20of%20darkness), [茶由良 — след после ритуала](https://note.com/poe2_tyayura/n/n47039e452d2b?hl=en#:~:text=dark%20trail%20leading%20out).
+
+### Исходные материалы
+
 - Уровни персонажа, штраф за разницу уровней и зоны для набора опыта. Дата в исходном ответе — 1 декабря 2026 года. [GuyThatDies — How To: Campaign EXP на Mobalytics](https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-campaign-exp)
 - Маршрут первого акта со всеми постоянными бонусами. Автор гайда описывает прохождение менее чем за 30 минут. Дата в исходном ответе — 1 декабря 2026 года. [GuyThatDies — How To Complete Act 1 на Mobalytics](https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies)
 - Навигационные подсказки для первых четырёх актов. Дата в исходном ответе — ноябрь 2026 года. [茶由良 — PoE2 Act Run Speedrunning Tips Summary (Acts 1–4)](https://note.com/poe2_tyayura/n/n47039e452d2b?hl=en)

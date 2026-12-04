@@ -1,7 +1,9 @@
 import {
   acts, campaign, findPosition, nextPosition, startingStep, summaryId,
 } from './data/campaign.js';
+import { navigation } from './data/navigation.js';
 import { tips } from './data/tips.js';
+import { drawNavigationMap, mapColors } from './navigation-map.js';
 import {
   completeStep, newRun, readProgress, rewardTotals, setActCompleted,
   setReward, storageKey, writeProgress,
@@ -141,6 +143,42 @@ function sources(act) {
   `;
 }
 
+function navigationFigure(hint) {
+  return `
+    <figure class="navigation-map panel" aria-labelledby="navigation-heading">
+      <figcaption>
+        <div class="map-heading">
+          <h2 id="navigation-heading">${escape(hint.title)}</h2>
+          ${hint.original ? `<a href="${escape(hint.original)}" target="_blank" rel="noreferrer">Карта у автора</a>` : ''}
+        </div>
+        <p>${escape(hint.caption)}</p>
+      </figcaption>
+      <div class="map-content">
+        <canvas id="navigation-canvas" width="640" height="320" aria-hidden="true"></canvas>
+        <ol class="map-legend">
+          ${hint.markers.map(({ tone, cue, target }, index) => `
+            <li>
+              <span class="map-marker" style="--marker-color:${mapColors[tone]}" aria-hidden="true">${index + 1}</span>
+              <div>
+                <strong>${escape(cue)}</strong>
+                <span>${escape(target)}</span>
+              </div>
+            </li>
+          `).join('')}
+        </ol>
+      </div>
+      ${hint.tip ? `<p class="map-tip">${escape(hint.tip)}</p>` : ''}
+      <details class="sources map-sources">
+        <summary>Источники и версия</summary>
+        <p>Акт I · обычное прохождение · ${campaign.previewPatch}. Сверено по источникам ${campaign.reviewedOn}. Для ${campaign.targetPatch} требуется сверка.</p>
+        <ul>${hint.sources.map(([title, url]) => `
+          <li><a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(title)}</a></li>
+        `).join('')}</ul>
+      </details>
+    </figure>
+  `;
+}
+
 function renderStage(position) {
   const { act, step, index } = position;
   const stage = element('stage');
@@ -170,9 +208,10 @@ function renderStage(position) {
   const previous = act.steps[index - 1];
   const rewards = act.rewards.filter(({ step: owner }) => owner === step.id);
   const tip = tips[step.tip];
+  const hint = navigation[step.navigation];
   const proceedLabel = run.completed.includes(step.id) ? 'Дальше' : 'Готово, дальше';
   stage.innerHTML = `
-    <article class="card panel">
+    <article class="card panel${hint ? ' card-with-map' : ''}">
       <div class="card-meta"><span>Акт ${act.roman} · ${escape(act.name)}</span>${backToRun}</div>
       <div class="location-heading">
         <h1 id="stage-title" tabindex="-1">${escape(step.name)}</h1>
@@ -199,12 +238,14 @@ function renderStage(position) {
         </div>
       </div>
     </article>
+    ${hint ? navigationFigure(hint) : ''}
     ${tip ? `<aside class="step-tip">
       <div><strong>${escape(tip.label)}</strong><p>${escape(tip.summary)}</p></div>
       <button type="button" class="text-button" data-guide="${step.tip}">Подробнее</button>
     </aside>` : ''}
     ${sources(act)}
   `;
+  if (hint) drawNavigationMap(element('navigation-canvas'), hint);
 }
 
 function render() {

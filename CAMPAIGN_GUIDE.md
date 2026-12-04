@@ -388,7 +388,7 @@ Brambleghast можно пропустить: он относительно до
 
 Для Attack-билдов открывай все встреченные сундуки Refined Arms. В них гарантированно можно найти разные типы атакующего оружия.
 
-Последовательность после завершения: город → Renly → Tree of Souls → активировать три печати → Una → Grim Tangle.
+После The Red Vale забери Runed Spikes у Renly и активируй печати у Tree of Souls. Вернись в Clearfell Encampment, поговори с Una и призови её у корней в The Grim Tangle. Сверено 4 декабря 2026 года для 0.5.5h. [GuyThatDies — освобождение The Hooded One и The Grim Tangle](https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies#:~:text=clear%20the%20roots%20with%20her%20help)
 
 ### 5.7. The Grim Tangle
 
