@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { acts, findPosition, nextPosition, startingStep, summaryId } from '../site/data/campaign.js';
+import { minimumLevelForExperience } from '../site/data/experience.js';
 import { navigation } from '../site/data/navigation.js';
 import { tips } from '../site/data/tips.js';
 import {
@@ -43,6 +44,16 @@ test('every step and reward has a unique ID and each reference resolves', () => 
     }
   }
   assert.deepEqual([...usedMaps].sort(), Object.keys(navigation).sort());
+});
+
+test('the campaign experience floor uses the player level at each 16-level boundary', () => {
+  const cases = [[1, 1], [4, 1], [18, 15], [19, 16], [20, 16], [21, 17], [28, 24],
+    [35, 31], [36, 32], [37, 32], [52, 47], [53, 48], [54, 48]];
+
+  for (const [monsterLevel, playerLevel] of cases) {
+    assert.equal(minimumLevelForExperience(monsterLevel), playerLevel, `zone level ${monsterLevel}`);
+  }
+  assert.equal(minimumLevelForExperience(undefined), null);
 });
 
 test('step and reward marks are restored on a later visit', () => {

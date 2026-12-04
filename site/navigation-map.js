@@ -5,12 +5,14 @@ export const mapColors = {
   red: '#f29b94',
 };
 
+const mapBackground = '#191718';
+
 function mapLabel(context, text, x, y, tone) {
   context.font = '650 11px system-ui, sans-serif';
   const margin = context.measureText(text).width / 2 + 5;
   const center = Math.max(margin, Math.min(x, 320 - margin));
   const baseline = Math.max(10, Math.min(y, 150));
-  context.strokeStyle = '#152022';
+  context.strokeStyle = mapBackground;
   context.lineWidth = 3;
   context.strokeText(text, center, baseline);
   context.fillStyle = mapColors[tone];
@@ -23,9 +25,9 @@ export function drawNavigationMap(canvas, hint) {
 
   // Draw in a 320 × 160 coordinate space at twice the display resolution.
   context.scale(2, 2);
-  context.fillStyle = '#152022';
+  context.fillStyle = mapBackground;
   context.fillRect(0, 0, 320, 160);
-  context.fillStyle = '#344341';
+  context.fillStyle = '#393436';
   for (let x = 12; x < 320; x += 12) {
     for (let y = 12; y < 160; y += 12) {
       context.fillRect(x, y, 1, 1);
@@ -38,15 +40,15 @@ export function drawNavigationMap(canvas, hint) {
     context.moveTo(...start);
     for (const point of corners) context.lineTo(...point);
     context.closePath();
-    context.fillStyle = '#273936';
+    context.fillStyle = '#302c2e';
     context.fill();
-    context.strokeStyle = '#526b63';
+    context.strokeStyle = '#71676a';
     context.lineWidth = 1.5;
     context.stroke();
   }
 
-  context.fillStyle = '#2b3d3a';
-  context.strokeStyle = '#5c7972';
+  context.fillStyle = '#393436';
+  context.strokeStyle = '#807579';
   context.lineWidth = 1;
   for (const tile of hint.tiles || []) {
     context.beginPath();
@@ -96,7 +98,7 @@ export function drawNavigationMap(canvas, hint) {
     context.lineWidth = 1.5;
     context.beginPath();
     context.arc(x, y, 10, 0, Math.PI * 2);
-    context.fillStyle = '#142023';
+    context.fillStyle = mapBackground;
     context.fill();
     context.strokeStyle = mapColors[tone];
     context.stroke();

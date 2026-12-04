@@ -1,6 +1,7 @@
 import {
   acts, campaign, findPosition, nextPosition, startingStep, summaryId,
 } from './data/campaign.js';
+import { experienceSource, minimumLevelForExperience } from './data/experience.js';
 import { navigation } from './data/navigation.js';
 import { tips } from './data/tips.js';
 import { drawNavigationMap, mapColors } from './navigation-map.js';
@@ -17,9 +18,9 @@ const browserStorage = {
   getItem: (key) => window.localStorage.getItem(key),
   setItem: (key, value) => window.localStorage.setItem(key, value),
 };
-const stepKinds = {
-  town: 'Город',
-  reward: 'Постоянная награда',
+const stepStatuses = {
+  required: 'Обязательный',
+  reward: 'По желанию · награда',
   optional: 'По желанию',
   conditional: 'По журналу заданий',
 };
@@ -137,10 +138,34 @@ function sources(act) {
       <summary>Версия и источники</summary>
       <p>Новый персонаж · ранний доступ ${campaign.previewPatch} · сверка материалов ${campaign.reviewedOn}. Данные ${campaign.targetPatch} требуют проверки.</p>
       ${act.notes ? `<p>${escape(act.notes)}</p>` : ''}
-      <ul>${[...act.sources, ['Анонс 1.0 от GGG', campaign.releaseSource]].map(([title, url]) => `
+      <ul>${[...act.sources, experienceSource, ['Анонс 1.0 от GGG', campaign.releaseSource]].map(([title, url]) => `
         <li><a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(title)}</a></li>
       `).join('')}</ul>
     </details>
+  `;
+}
+
+function locationLevels(step) {
+  if (step.levelDependsOnKey) {
+    return '<dl class="location-levels"><div><dt>Уровень испытания</dt><dd>По ключу</dd></div></dl>';
+  }
+
+  const level = step.areaLevel ?? step.baseAreaLevel;
+  const [lowest, highest] = step.areaLevelRange ?? [level, level];
+  const minimum = minimumLevelForExperience(lowest);
+  const maximum = minimumLevelForExperience(highest);
+  if (minimum === null || maximum === null) return '';
+
+  const zoneLevel = lowest === highest ? lowest : `${lowest}–${highest}`;
+  const playerLevel = minimum === maximum ? `от ${minimum}` : `${minimum}–${maximum}`;
+  return `
+    <dl class="location-levels">
+      <div><dt>${step.baseAreaLevel ? 'Базовый уровень зоны' : 'Уровень зоны'}</dt><dd>${zoneLevel}</dd></div>
+      <div>
+        <dt><button type="button" class="level-help" data-guide="experience" title="Минимальный уровень персонажа без штрафа за отставание">Персонаж для опыта</button></dt>
+        <dd class="player-level">${playerLevel}</dd>
+      </div>
+    </dl>
   `;
 }
 
@@ -210,6 +235,7 @@ function renderStage(position) {
   const rewards = act.rewards.filter(({ step: owner }) => owner === step.id);
   const tip = tips[step.tip];
   const hint = navigation[step.navigation];
+  const status = Object.hasOwn(stepStatuses, step.kind) ? step.kind : 'required';
   const canSkip = step.kind === 'optional' || step.kind === 'conditional';
   const proceedLabel = run.completed.includes(step.id) ? 'Дальше' : 'Готово, дальше';
   stage.innerHTML = `
@@ -218,9 +244,11 @@ function renderStage(position) {
       <div class="location-heading">
         <h1 id="stage-title" tabindex="-1">${escape(step.name)}</h1>
         <div class="location-meta">
-          ${stepKinds[step.kind] ? `<span class="tag">${stepKinds[step.kind]}</span>` : ''}
-          ${step.areaLevel ? `<span class="tag">Уровень зоны ${step.areaLevel}</span>` : ''}
-          ${run.completed.includes(step.id) ? '<span class="tag tag-done">Шаг пройден</span>' : ''}
+          <div class="step-statuses">
+            <span class="step-status step-status-${status}">${stepStatuses[status]}</span>
+            ${run.completed.includes(step.id) ? '<span class="step-status step-status-done">Шаг пройден</span>' : ''}
+          </div>
+          ${locationLevels(step)}
         </div>
       </div>
       <div class="task-block">

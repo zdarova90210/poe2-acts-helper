@@ -4,6 +4,13 @@
 
 ## Текстовые маршруты и прокачка
 
+### Статусы и уровни в карточках
+
+Проверены 4 декабря 2026 года для обычной кампании **0.5.5h**. Порог опыта за отставание основан на игровых замерах GuyThatDies. Минимальный уровень персонажа находится из условия `уровень зоны − уровень персонажа ≤ 3 + floor(уровень персонажа / 16)`. В карточках используется уровень обычного монстра, равный уровню зоны. Штраф за опережение и остальные модификаторы опыта в этот порог не входят. Для 1.0 требуется повторная проверка. [Замеры от 1 декабря](https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-campaign-exp#:~:text=EXP%20Penalty%20Threshold), [опубликованные игровые данные замеров](https://docs.google.com/spreadsheets/d/e/2PACX-1vQXAkfpqYLhtwR5cZW7-Zw1od1oornJvdVsCAYuZn7Cp7arCUCuEwv6TsE4935ghXc7U157IjgbFc4_/pubhtml), [патчноут GGG 0.5.5h](https://www.pathofexile.com/forum/view-thread/4016665).
+
+- Уровни зон актов I–III сверены по таблицам игровых зон. Для ветвей рога указан базовый уровень, так как фактический повышается при закрытии других ветвей. Для Trial of the Sekhemas ориентир зависит от выбранной Barya. Для Trial of Chaos используется уровень сюжетного Chimeral Inscribed Ultimatum. [Акт I — PoE2DB](https://poe2db.tw/us/Act_1), [акт II — PoE2DB](https://poe2db.tw/us/Act_2), [масштабирование ветвей и Barya — Odealo](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-2-walkthrough), [акт III — PoE2DB](https://poe2db.tw/us/Act_3), [Trial of Chaos — данные ключей PoE2DB](https://poe2db.tw/us/The_Trial_of_Chaos).
+- Диапазоны ранних островов акта IV сверены по карте зон и свежему прохождению. Порог персонажа показан для нижнего и верхнего уровня зоны. Статус по журналу используется там, где сюжетная цель зависит от распределения частей оружия и Matiki. Journey’s End и ветка Hinekora помечены как ответвления за постоянной наградой. [Связи зон — PoE2DB](https://poe2db.tw/us/Act_4), [уровни и островные цели — Odealo](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-4-walkthrough#:~:text=The%20first%20island%20areas), [этапы The Search — PoE2DB](https://poe2db.tw/us/The_Search).
+
 ### Графические ориентиры акта I
 
 Сверены по источникам 4 декабря 2026 года для **0.5.5h**, обычного прохождения кампании новым персонажем. Версия сверена по [официальному разделу патчноутов GGG](https://www.pathofexile.com/forum/view-forum/2212). Для **1.0** требуется повторная сверка.

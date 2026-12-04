@@ -29,7 +29,7 @@ export const actThree = {
     { id: 'apex-filth', name: 'Apex of Filth', task: 'Победи The Queen of Filth. Забери Temple Door Idol и вернись к Alva у подножия зиккурата, чтобы открыть храм.', areaLevel: 41, navigation: 'apex-filth' },
     { id: 'temple-kopec', name: 'Temple of Kopec', task: 'Победи Ketzuli, High Priest of the Sun и поговори с Alva. Поднимись в лагерь и войди в Gateway.', areaLevel: 42, navigation: 'temple-kopec' },
     { id: 'utzaal', name: 'Utzaal', task: 'Победи Viper Napuatzi. По пути убивай Vaal Goliaths ради Sacrificial Heart для Aggorat.', detail: 'Если сердце не выпадет здесь, продолжай искать его в Aggorat.', areaLevel: 43, navigation: 'utzaal' },
-    { id: 'aggorat', name: 'Aggorat', task: 'Положи Sacrificial Heart на алтарь в Sacrificial Dais, возьми и используй Sacrificial Dagger ради +2 пассивных очков.', kind: 'reward', areaLevel: 44, navigation: 'aggorat' },
+    { id: 'aggorat', name: 'Aggorat', task: 'Найди переход в The Black Chambers. По пути получи +2 пассивных очка у Sacrificial Dais, положив Sacrificial Heart на алтарь и использовав Sacrificial Dagger.', areaLevel: 44, navigation: 'aggorat' },
     { id: 'black-chambers', name: 'The Black Chambers', task: 'Победи Doryani, Royal Thaumaturge. В лагере закончи диалоги с Doryani и Alva, чтобы отправиться в Kingsmarch.', areaLevel: 45, navigation: 'black-chambers' },
   ],
   rewards: [
