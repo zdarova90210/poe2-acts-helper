@@ -1,8 +1,6 @@
 import { experienceSource } from './experience.js';
 import { source } from './source-link.js';
 
-export const tipReview = { patch: '0.5.5h', date: '4 декабря 2026' };
-
 const vendorSearchLink = ['Генератор poe2.re', 'https://poe2.re/vendor'];
 
 export const tips = {

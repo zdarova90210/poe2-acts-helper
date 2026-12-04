@@ -4,7 +4,7 @@ import {
 import { equipmentReminders } from './data/equipment.js';
 import { experienceSource, minimumLevelForExperience } from './data/experience.js';
 import { navigation } from './data/navigation.js';
-import { tipReview, tips } from './data/tips.js';
+import { tips } from './data/tips.js';
 import { enableEquipmentControls, equipmentControls } from './equipment.js';
 import { drawNavigationMap, mapColors } from './navigation-map.js';
 import {
@@ -42,8 +42,10 @@ let { run, available } = readProgress(browserStorage);
 let routeOpen = false;
 let viewing = findPosition(location.hash.slice(1)) ? location.hash.slice(1) : run.current;
 
-element('patch-note').textContent =
-  `Ранний доступ ${campaign.previewPatch} · маршрут и награды требуют сверки для ${campaign.targetPatch}`;
+const campaignVersion = `Гайд по версии ${campaign.previewPatch}.`;
+element('campaign-version').textContent = campaign.previewPatch === campaign.targetPatch
+  ? campaignVersion
+  : `${campaignVersion} В ${campaign.targetPatch} возможны отличия.`;
 
 const guideTopics = Object.entries(tips);
 element('guide-topics').innerHTML = guideTopics.map(([id, tip]) => `
@@ -60,9 +62,6 @@ element('guide-topics').innerHTML = guideTopics.map(([id, tip]) => `
     </div>
   </details>
 `).join('');
-const guideReviewNote = tipReview.patch === campaign.targetPatch ? '' : ` · для ${campaign.targetPatch} нужна сверка`;
-element('guide-version').textContent = `Обычная кампания ${tipReview.patch} · проверено ${tipReview.date}${guideReviewNote}`;
-
 const searchableTips = guideTopics.map(([id, tip]) => [
   element(`topic-${id}`),
   normalizeGuideText([
@@ -249,8 +248,8 @@ function sources(act, locationSources = []) {
 
   return `
     <details class="sources">
-      <summary>Версия и источники</summary>
-      <p>Новый персонаж · обычное прохождение · ранний доступ ${campaign.previewPatch}. Сверка материалов от ${campaign.reviewedOn}. Данные ${campaign.targetPatch} требуют проверки.</p>
+      <summary>Источники</summary>
+      <p>Обычная кампания за нового персонажа · проверено ${campaign.reviewedOn}</p>
       ${act.notes ? `<p>${escape(act.notes)}</p>` : ''}
       ${groups.map(([heading, links]) => `
         ${heading ? `<h2>${heading}</h2>` : ''}
