@@ -5,6 +5,7 @@ const types = new Map([
   ['html', 'text/html; charset=utf-8'],
   ['css', 'text/css; charset=utf-8'],
   ['js', 'text/javascript; charset=utf-8'],
+  ['png', 'image/png'],
 ]);
 const port = Number(process.env.POE2_GUIDE_PORT || 4173);
 const site = new URL('./site/', import.meta.url);
@@ -14,7 +15,7 @@ createServer(async (request, response) => {
   const file = path === '/' ? 'index.html' : path.slice(1);
   const type = types.get(file.split('.').at(-1));
 
-  if (!type || !/^(?:[\w-]+\/)*[\w-]+\.(?:html|css|js)$/.test(file)) {
+  if (!type || !/^(?:[\w-]+\/)*[\w-]+\.\w+$/.test(file)) {
     response.writeHead(404).end('Not found');
     return;
   }
