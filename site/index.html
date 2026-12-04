@@ -50,12 +50,20 @@
       </footer>
     </main>
 
-    <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-heading">
-      <div class="dialog-heading">
-        <h2 id="guide-heading">Шпаргалка</h2>
-        <form method="dialog"><button class="button" type="submit" value="close">Закрыть</button></form>
+    <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-heading" closedby="any">
+      <div class="guide-header">
+        <div class="dialog-heading">
+          <h2 id="guide-heading">Шпаргалка</h2>
+          <form method="dialog"><button class="button" type="submit" value="close">Закрыть</button></form>
+        </div>
+        <label class="sr-only" for="guide-search">Поиск по советам</label>
+        <input class="guide-search" id="guide-search" type="search" placeholder="Опыт, оружие, сферы…" aria-controls="guide-topics">
       </div>
-      <div id="guide-topics" class="guide-topics"></div>
+      <div class="guide-content" id="guide-content">
+        <div class="guide-topics" id="guide-topics"></div>
+        <p class="guide-empty" id="guide-empty" role="status"></p>
+        <p class="guide-version" id="guide-version"></p>
+      </div>
     </dialog>
 
     <dialog class="reset-dialog panel" id="reset-dialog" aria-labelledby="reset-heading">

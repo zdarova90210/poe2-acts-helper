@@ -3,7 +3,7 @@ import {
 } from './data/campaign.js';
 import { experienceSource, minimumLevelForExperience } from './data/experience.js';
 import { navigation } from './data/navigation.js';
-import { tips } from './data/tips.js';
+import { tipReview, tips } from './data/tips.js';
 import { drawNavigationMap, mapColors } from './navigation-map.js';
 import {
   completeStep, newRun, readProgress, rewardTotals, setActCompleted,
@@ -25,6 +25,8 @@ const stepStatuses = {
   conditional: 'По журналу заданий',
 };
 const guide = element('guide-dialog');
+const guideSearch = element('guide-search');
+const guideContent = element('guide-content');
 const reset = element('reset-dialog');
 const steps = element('steps');
 let { run, available } = readProgress(browserStorage);
@@ -33,12 +35,47 @@ let viewing = findPosition(location.hash.slice(1)) ? location.hash.slice(1) : ru
 
 element('patch-note').textContent =
   `Ранний доступ ${campaign.previewPatch} · маршрут и награды требуют сверки для ${campaign.targetPatch}`;
-element('guide-topics').innerHTML = Object.entries(tips).map(([id, tip]) => `
-  <details class="guide-topic" id="topic-${id}">
-    <summary><strong>${escape(tip.label)}</strong><span>${escape(tip.summary)}</span></summary>
-    <p>${escape(tip.detail)}</p>
-  </details>
+
+const guideTopics = Object.entries(tips);
+element('guide-topics').innerHTML = guideTopics.map(([id, tip]) => `
+  <article class="guide-topic" id="topic-${id}" aria-labelledby="topic-${id}-heading">
+    <h3 id="topic-${id}-heading" tabindex="-1">${escape(tip.label)}</h3>
+    <p class="guide-summary">${escape(tip.summary)}</p>
+    <ul class="guide-points">${tip.points.map(([label, text]) => `
+      <li><strong>${escape(label)}</strong> — ${escape(text)}</li>
+    `).join('')}</ul>
+    ${tip.links?.length ? `<ul class="guide-links">${tip.links.map((link) => `<li>${externalLink(link)}</li>`).join('')}</ul>` : ''}
+  </article>
 `).join('');
+const guideReviewNote = tipReview.patch === campaign.targetPatch ? '' : ` · для ${campaign.targetPatch} нужна сверка`;
+element('guide-version').textContent = `Обычная кампания ${tipReview.patch} · проверено ${tipReview.date}${guideReviewNote}`;
+
+const searchableTips = guideTopics.map(([id, tip]) => [
+  element(`topic-${id}`),
+  normalizeGuideText([tip.label, tip.summary, ...tip.points.flat(), tip.keywords].join(' ')),
+]);
+
+function externalLink([title, url]) {
+  return `<a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(title)}</a>`;
+}
+
+function normalizeGuideText(text) {
+  return text.toLowerCase().replaceAll('ё', 'е');
+}
+
+function filterGuide() {
+  const terms = normalizeGuideText(guideSearch.value).split(/\s+/).filter(Boolean);
+  let hasMatches = false;
+  for (const [card, text] of searchableTips) {
+    const matches = terms.every((term) => text.includes(term));
+    card.hidden = !matches;
+    hasMatches ||= matches;
+  }
+  element('guide-empty').textContent = hasMatches ? '' : 'Советы не найдены. Попробуй другой запрос.';
+  guideContent.scrollTop = 0;
+}
+
+guideSearch.addEventListener('input', filterGuide);
 
 function goButton(id, text, className = 'button') {
   return `<button type="button" class="${className}" data-go="${id}">${escape(text)}</button>`;
@@ -138,8 +175,8 @@ function sources(act) {
       <summary>Версия и источники</summary>
       <p>Новый персонаж · ранний доступ ${campaign.previewPatch} · сверка материалов ${campaign.reviewedOn}. Данные ${campaign.targetPatch} требуют проверки.</p>
       ${act.notes ? `<p>${escape(act.notes)}</p>` : ''}
-      <ul>${[...act.sources, experienceSource, ['Анонс 1.0 от GGG', campaign.releaseSource]].map(([title, url]) => `
-        <li><a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(title)}</a></li>
+      <ul>${[...act.sources, experienceSource, ['Анонс 1.0 от GGG', campaign.releaseSource]].map((link) => `
+        <li>${externalLink(link)}</li>
       `).join('')}</ul>
     </details>
   `;
@@ -315,12 +352,28 @@ function update(next, force = false) {
 }
 
 function showGuide(topicId) {
+  guideSearch.value = '';
   guide.showModal();
-  if (topicId) {
-    const topic = element(`topic-${topicId}`);
-    topic.open = true;
-    topic.querySelector('summary').focus();
+  filterGuide();
+  const topic = element(`topic-${topicId}`);
+  if (topic) {
+    topic.querySelector('h3').focus({ preventScroll: true });
+    topic.scrollIntoView({ block: 'start' });
   }
+}
+
+if (!('closedBy' in guide)) {
+  const isBackdrop = ({ target, clientX, clientY }) => {
+    if (target !== guide) return false;
+    const { left, right, top, bottom } = guide.getBoundingClientRect();
+    return clientX < left || clientX > right || clientY < top || clientY > bottom;
+  };
+  let pressedBackdrop = false;
+  guide.addEventListener('pointerdown', (event) => { pressedBackdrop = isBackdrop(event); });
+  guide.addEventListener('click', (event) => {
+    if (pressedBackdrop && isBackdrop(event)) guide.close();
+    pressedBackdrop = false;
+  });
 }
 
 document.addEventListener('click', (event) => {
