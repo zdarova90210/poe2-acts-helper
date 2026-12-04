@@ -9,13 +9,13 @@ export const actFour = {
     ['Чек-лист 0.5 — акт IV', 'https://vtomes.com/poe2/guides/leveling-guide/#:~:text=Act%204%20checklist'],
     ['Зоны и квесты — PoE2DB', 'https://poe2db.tw/us/Act_4'],
   ],
-  notes: 'Порядок островов гибкий. Цели The Search и остров с Matiki проверяй по карте и журналу. В ранних островных зонах уровень может масштабироваться. Ориентир к концу акта — 48–52 уровень персонажа.',
+  notes: 'Порядок островов гибкий. Цели The Search и остров с [[Matiki]] проверяй по карте и журналу. В ранних островных зонах уровень может масштабироваться. Ориентир к концу акта — 48–52 уровень персонажа.',
   steps: [
     {
       id: 'kingsmarch', name: 'Kingsmarch', kind: 'town', tip: 'damage', navigation: 'kingsmarch',
       task: 'Поговори с [[Doryani]] и [[Alva]]. Перед отплытием загляни к [[Tujen]] за Dark Mists.',
       objectives: [{ kind: 'item', name: 'Boat Charter', note: 'Возьми у [[Rog]] и отдай [[Makoru]].' }],
-      detail: 'Удобно начать с Kedge Bay ради ранних пассивных очков. На карте проверяй, где лежат части оружия и на каком острове [[Matiki]].',
+      detail: 'Удобно начать с Kedge Bay ради ранних [[reward:пассивных очков]]. На карте проверяй, где лежат части оружия и на каком острове [[Matiki]].',
     },
     {
       id: 'kedge-bay', name: 'Kedge Bay', group: 'Острова', kind: 'reward', areaLevelRange: [46, 51], navigation: 'kedge-bay',
@@ -26,7 +26,7 @@ export const actFour = {
       id: 'journeys-end', name: 'Journey’s End', group: 'Острова', kind: 'reward', areaLevelRange: [47, 52], navigation: 'journeys-end',
       objectives: [
         { kind: 'boss', name: 'Captain Hartlin', item: 'Verisium Ingots', note: 'Обменяй слитки у [[Dannig]] на Verisium Spikes.' },
-        { kind: 'boss', name: 'Omniphobia, Fear Manifest', reward: 'tujen-passives', note: 'Вернись к тотемам Freya с шипами. После боя забери у [[Tujen]] Mist-shrouded Tome и используй его.' },
+        { kind: 'boss', name: 'Omniphobia, Fear Manifest', reward: 'tujen-passives', note: 'Вернись к тотемам [[Freya]] с шипами. После боя забери у [[Tujen]] Mist-shrouded Tome и используй его.' },
       ],
     },
     {

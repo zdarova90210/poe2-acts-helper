@@ -6,6 +6,7 @@ import { experienceSource, minimumLevelForExperience } from './data/experience.j
 import { navigation } from './data/navigation.js';
 import { tips } from './data/tips.js';
 import { enableEquipmentControls, equipmentControls } from './equipment.js';
+import { escape, guideText } from './guide-text.js';
 import { drawNavigationMap, mapColors } from './navigation-map.js';
 import {
   completeStep, newRun, readProgress, rewardTotals, setActCompleted,
@@ -13,9 +14,6 @@ import {
 } from './progress.js';
 
 const element = (id) => document.getElementById(id);
-const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-}[character]));
 const browserStorage = {
   getItem: (key) => window.localStorage.getItem(key),
   setItem: (key, value) => window.localStorage.setItem(key, value),
@@ -50,12 +48,12 @@ element('campaign-version').textContent = campaign.previewPatch === campaign.tar
 const guideTopics = Object.entries(tips);
 element('guide-topics').innerHTML = guideTopics.map(([id, tip]) => `
   <details class="guide-topic" id="topic-${id}" name="guide-topic">
-    <summary id="topic-${id}-heading">${escape(tip.label)}</summary>
+    <summary id="topic-${id}-heading">${guideText(tip.label)}</summary>
     <div class="guide-topic-body">
       ${tip.resources ? guideResources(tip.resources) : `
         <p class="guide-summary">${guideText(tip.summary)}</p>
         <ul class="guide-points">${tip.points.map(([label, text, rarity]) => `
-          <li><strong${rarity ? ` data-rarity="${escape(rarity)}"` : ''}>${escape(label)}</strong> — ${guideText(text)}</li>
+          <li><strong${rarity ? ` data-rarity="${escape(rarity)}"` : ''}>${guideText(label)}</strong> — ${guideText(text)}</li>
         `).join('')}</ul>
         ${guideLinks(tip.links)}
       `}
@@ -99,11 +97,6 @@ function guideResources(resources) {
   `;
 }
 
-function guideText(text) {
-  // Double brackets mark names of NPCs in the guide copy.
-  return escape(text).replace(/\[\[([^\r\n]+?)\]\]/g, '<b class="npc-name">$1</b>');
-}
-
 function normalizeGuideText(text) {
   return text.toLowerCase().replaceAll('ё', 'е');
 }
@@ -133,7 +126,7 @@ function benefit(reward) {
 }
 
 function rewardCheck(reward, scope, checked, content) {
-  const label = content ?? `<strong>${escape(reward.name)}</strong><small>${escape(benefit(reward))}</small>`;
+  const label = content ?? `<strong>${guideText(reward.name)}</strong><small class="reward-effect">${escape(benefit(reward))}</small>`;
   return `
     <label class="reward-check" for="${scope}-${reward.id}">
       <input type="checkbox" id="${scope}-${reward.id}" data-reward="${reward.id}" ${checked ? 'checked' : ''}>
@@ -150,7 +143,7 @@ function objectiveRow(objective, rewards, status) {
   if (objective.item) result = `<strong class="objective-item">${escape(objective.item)}</strong>`;
   if (reward) {
     result = rewardCheck(reward, 'step', run.claimed.includes(reward.id),
-      `<span class="sr-only">${escape(reward.name)} </span>${escape(benefit(reward))}`);
+      `<span class="sr-only">${escape(reward.name)} </span><b class="reward-effect">${escape(benefit(reward))}</b>`);
   }
   return `
     <li>
@@ -210,7 +203,7 @@ function renderRoute(act) {
       <button type="button" class="route-step ${step.kind === 'optional' ? 'route-optional' : ''}"
         data-go="${step.id}" id="route-${step.id}" ${preview ? 'aria-current="step"' : ''}>
         <span class="route-marker${completed ? ' is-done' : ''}" aria-hidden="true"></span>
-        <span>${escape(step.routeLabel ?? step.name)}${current ? '<small class="current-caption">Текущий шаг</small>' : ''}</span>
+        <span>${guideText(step.routeLabel ?? step.name)}${current ? '<small class="current-caption">Текущий шаг</small>' : ''}</span>
         ${completed ? '<span class="sr-only">Отмечено как пройдено</span>' : ''}
         ${highlights.length ? '<span class="route-reward" aria-label="Постоянная награда">✦</span>' : ''}
       </button>`;
@@ -250,7 +243,7 @@ function sources(act, locationSources = []) {
     <details class="sources">
       <summary>Источники</summary>
       <p>Обычная кампания за нового персонажа · проверено ${campaign.reviewedOn}</p>
-      ${act.notes ? `<p>${escape(act.notes)}</p>` : ''}
+      ${act.notes ? `<p>${guideText(act.notes)}</p>` : ''}
       ${groups.map(([heading, links]) => `
         ${heading ? `<h2>${heading}</h2>` : ''}
         <ul>${links.map((link) => `<li>${externalLink(link)}</li>`).join('')}</ul>
@@ -284,28 +277,33 @@ function locationLevels(step) {
 }
 
 function navigationFigure(hint) {
+  const isMap = hint.view === 'map';
+  const list = hint.view === 'landmarks' ? 'ul' : 'ol';
   return `
     <figure class="navigation-map panel" aria-labelledby="navigation-heading">
       <figcaption>
         <div class="map-heading">
           <h2 id="navigation-heading">${guideText(hint.title)}</h2>
-          ${hint.original ? `<a href="${escape(hint.original)}" target="_blank" rel="noreferrer">Карта у автора</a>` : ''}
+          ${hint.original ? `<a href="${escape(hint.original)}" target="_blank" rel="noreferrer">Разбор локации</a>` : ''}
         </div>
         <p>${guideText(hint.caption)}</p>
+        ${hint.layoutNote ? `<p class="map-layout-note">${guideText(hint.layoutNote)}</p>` : ''}
       </figcaption>
       <div class="map-content">
-        <canvas id="navigation-canvas" width="640" height="320" aria-hidden="true"></canvas>
-        <ol class="map-legend">
-          ${hint.markers.map(({ tone, cue, target, step }, index) => `
-            <li>
-              <span class="map-marker" style="--marker-color:${mapColors[tone]}" aria-hidden="true">${index + 1}</span>
-              <div>
-                ${step ? goButton(step, cue, 'text-button map-step-link') : `<strong>${guideText(cue)}</strong>`}
-                <span>${guideText(target)}</span>
-              </div>
-            </li>
-          `).join('')}
-        </ol>
+        ${isMap ? '<canvas id="navigation-canvas" width="640" height="320" aria-hidden="true"></canvas>' : ''}
+        <${list} class="map-legend map-legend-${hint.view}">
+          ${hint.markers.map(({ tone, cue, target, step, at }, index) => {
+            const number = hint.view === 'sequence' || at ? index + 1 : '';
+            return `
+              <li>
+                <span class="map-marker${number ? '' : ' map-marker-dot'}" style="--marker-color:${mapColors[tone]}" aria-hidden="true">${number}</span>
+                <div>
+                  ${step ? goButton(step, cue, 'text-button map-step-link') : `<strong>${guideText(cue)}</strong>`}
+                  <span>${guideText(target)}</span>
+                </div>
+              </li>`;
+          }).join('')}
+        </${list}>
       </div>
       ${hint.tip ? `<p class="map-tip">${guideText(hint.tip)}</p>` : ''}
     </figure>
@@ -327,7 +325,7 @@ function renderStage(position) {
         <h1 id="stage-title" tabindex="-1">Итоги акта ${act.roman}</h1>
         <p class="task">${remaining.length ? 'Проверь, что осталось забрать.' : 'Все награды из списка отмечены.'}</p>
         ${remaining.length ? `<ul class="summary-list">${remaining.map((reward) => `
-          <li>${goButton(reward.step, reward.name, 'text-button')}<span>${escape(benefit(reward))}</span></li>
+          <li>${goButton(reward.step, reward.name, 'text-button')}<span class="reward-effect">${escape(benefit(reward))}</span></li>
         `).join('')}</ul>` : ''}
         ${nextAct ? `
           <div class="actions"><button type="button" class="button button-primary" id="next-act"
@@ -351,7 +349,7 @@ function renderStage(position) {
     <article class="card panel step-card">
       <div class="card-meta"><span>Акт ${act.roman} · ${escape(act.name)}</span>${backToRun}</div>
       <div class="location-heading">
-        <h1 id="stage-title" tabindex="-1">${escape(step.name)}</h1>
+        <h1 id="stage-title" tabindex="-1">${guideText(step.name)}</h1>
         <div class="step-statuses">
           <span class="step-status step-status-${status}">${stepStatuses[status]}</span>
           ${run.completed.includes(step.id) ? '<span class="step-status step-status-done">Шаг пройден</span>' : ''}
@@ -373,7 +371,7 @@ function renderStage(position) {
       )).join('')}</div>` : ''}
       <div class="next-block">
         <p class="next-location"><span>Дальше <span aria-hidden="true">→</span></span>
-          <strong>${next ? escape(next.routeLabel ?? next.name) : `Итоги акта ${act.roman}`}</strong>
+          <strong>${next ? guideText(next.routeLabel ?? next.name) : `Итоги акта ${act.roman}`}</strong>
           ${next?.kind === 'optional' ? '<small>По желанию</small>' : ''}
         </p>
         <div class="actions">
@@ -385,12 +383,12 @@ function renderStage(position) {
     </article>
     ${hint ? navigationFigure(hint) : ''}
     ${tip ? `<aside class="step-tip">
-      <div><strong>${escape(tip.label)}</strong><p>${guideText(tip.summary)}</p></div>
+      <div><strong>${guideText(tip.label)}</strong><p>${guideText(tip.summary)}</p></div>
       <button type="button" class="text-button" data-guide="${step.tip}">Подробнее</button>
     </aside>` : ''}
     ${sources(act, hint?.sources)}
   `;
-  if (hint) drawNavigationMap(element('navigation-canvas'), hint);
+  if (hint?.view === 'map') drawNavigationMap(element('navigation-canvas'), hint);
 }
 
 function render() {

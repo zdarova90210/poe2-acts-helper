@@ -64,7 +64,7 @@ export const actThree = {
       id: 'jungle-altar', name: 'Jungle Ruins', routeLabel: 'Jungle Ruins → Stone Altar', areaLevel: 34, navigation: 'jungle-altar',
       objectives: [{ kind: 'item', name: 'Large Soul Core', result: 'Вход в The Matlan Waterways', note: 'Вернись к Stone Altar и вставь ядро.' }],
     },
-    { id: 'matlan-waterways', name: 'The Matlan Waterways', task: 'Наступай на плиты перед водой и продолжай по осушенным проходам.', detail: 'Заверши осушение и проверь ответвление в The Azak Bog за +30 Spirit.', areaLevel: 39, navigation: 'matlan-waterways' },
+    { id: 'matlan-waterways', name: 'The Matlan Waterways', task: 'Наступай на плиты перед водой и продолжай по осушенным проходам.', detail: 'Заверши осушение и проверь ответвление в The Azak Bog за [[reward:+30 Spirit]].', areaLevel: 39, navigation: 'matlan-waterways' },
     {
       id: 'azak-bog', name: 'The Azak Bog', kind: 'reward', areaLevel: 40, tip: 'experience', navigation: 'azak-bog',
       objectives: [{ kind: 'boss', reward: 'ignagduk-spirit', note: 'Используй Gemrot Skull.' }],

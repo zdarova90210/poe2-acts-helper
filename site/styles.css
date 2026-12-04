@@ -18,6 +18,8 @@
   --blue: #469fdd;
   --red: #ef6f6f;
   --green: #57af5b;
+  --rarity-normal: #fff;
+  --rarity-rare: #f7d879;
   --radius: 5px;
   font: 100%/1.5 Roboto, 'Segoe UI', system-ui, sans-serif;
 }
@@ -388,12 +390,14 @@ input[type='checkbox'] { --checkbox-size: 1.05rem; width: var(--checkbox-size); 
 }
 .objective-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .48rem; }
 .objective-name { min-width: 0; overflow-wrap: anywhere; }
-.objective-name-boss { color: var(--red); }
+.objective-name-boss, .boss-name { color: var(--red); }
 .objective-name-item, .objective-item { color: var(--blue); }
+.boss-name, .objective-item { font-weight: 700; }
+.reward-effect { color: var(--green); font-weight: 600; }
 .objective-status, .objective-arrow { color: var(--muted); }
 .objective-status { font-size: .875rem; }
 .objective-outcome { display: inline-flex; align-items: baseline; gap: .38rem; min-width: 0; max-width: 100%; }
-.objective-outcome .reward-check { align-items: baseline; gap: .35rem; color: var(--green); font-weight: 600; }
+.objective-outcome .reward-check { align-items: baseline; gap: .35rem; }
 .objective-outcome .reward-check input {
   align-self: start;
   margin-block-start: calc((1lh - var(--checkbox-size)) / 2);
@@ -445,6 +449,7 @@ input[type='checkbox'] { --checkbox-size: 1.05rem; width: var(--checkbox-size); 
 .map-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .75rem; }
 .map-heading a { font-size: .875rem; }
 .navigation-map figcaption p { margin-top: .25rem; color: var(--text); font-size: .94rem; }
+.navigation-map figcaption .map-layout-note { color: var(--muted); font-size: .875rem; }
 .map-content { display: flex; flex-wrap: wrap; align-items: start; gap: .85rem; margin-top: .7rem; }
 .map-content canvas {
   flex: 1.2 1 255px;
@@ -480,6 +485,22 @@ input[type='checkbox'] { --checkbox-size: 1.05rem; width: var(--checkbox-size); 
   font-weight: 700;
   line-height: 1;
 }
+.map-legend-landmarks, .map-legend-sequence {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .45rem;
+}
+.map-legend-landmarks li, .map-legend-sequence li {
+  padding: .45rem .55rem;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+.map-marker-dot {
+  flex-basis: .52rem;
+  height: .52rem;
+  margin: .27rem .25rem 0 .12rem;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
 .map-tip { margin-top: .65rem; padding-top: .6rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem; }
 .reward-totals {
   display: grid;
@@ -496,7 +517,7 @@ input[type='checkbox'] { --checkbox-size: 1.05rem; width: var(--checkbox-size); 
 .reward-row:last-child { border-bottom: 0; }
 .reward-check { display: flex; align-items: start; gap: .55rem; cursor: pointer; }
 .reward-check strong { display: block; color: var(--text); font-size: .94rem; line-height: 1.2; }
-.reward-check small { display: block; color: var(--accent); font-size: .875rem; margin-top: .2rem; }
+.reward-check small { display: block; font-size: .875rem; margin-top: .2rem; }
 .reward-location { margin-left: 1.6rem; color: var(--muted) !important; }
 
 .button {
@@ -648,9 +669,9 @@ dialog::backdrop { background: #000000b8; }
 .guide-points { margin: .6rem 0; padding-left: 1.1rem; color: var(--muted); font-size: .94rem; }
 .guide-points li + li { margin-top: .42rem; }
 .guide-points strong { color: var(--text); }
-.guide-points strong[data-rarity="normal"] { color: #fff; }
-.guide-points strong[data-rarity="magic"] { color: var(--blue); }
-.guide-points strong[data-rarity="rare"] { color: #f7d879; }
+.guide-points strong[data-rarity="normal"], b[data-rarity="normal"] { color: var(--rarity-normal); }
+.guide-points strong[data-rarity="magic"], b[data-rarity="magic"] { color: var(--blue); }
+.guide-points strong[data-rarity="rare"], b[data-rarity="rare"] { color: var(--rarity-rare); }
 .guide-links { display: flex; flex-wrap: wrap; gap: .25rem .85rem; margin: .65rem 0 0; padding: 0; list-style: none; font-size: .875rem; }
 #topic-resources { grid-column: 1 / -1; }
 .guide-resources { display: grid; gap: .85rem 1.25rem; margin: .2rem 0 0; padding: 0; list-style: none; }

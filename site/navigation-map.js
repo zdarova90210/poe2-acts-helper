@@ -1,3 +1,5 @@
+import { guideParts } from './guide-text.js';
+
 export const mapColors = {
   blue: '#469fdd',
   green: '#57af5b',
@@ -6,17 +8,32 @@ export const mapColors = {
 };
 
 const mapBackground = '#191718';
+const labelColorVariables = {
+  npc: '--strong', item: '--blue', boss: '--red', reward: '--green',
+  normal: '--rarity-normal', magic: '--blue', rare: '--rarity-rare',
+};
 
-function mapLabel(context, text, x, y, tone) {
-  context.font = '650 11px system-ui, sans-serif';
-  const margin = context.measureText(text).width / 2 + 5;
+function mapLabel(context, text, x, y, tone, colors) {
+  const parts = Array.from(guideParts(text), (part) => {
+    const font = `${part.kind ? 700 : 650} 11px system-ui, sans-serif`;
+    context.font = font;
+    return { ...part, font, width: context.measureText(part.text).width };
+  });
+  const width = parts.reduce((total, part) => total + part.width, 0);
+  const margin = width / 2 + 5;
   const center = Math.max(margin, Math.min(x, 320 - margin));
   const baseline = Math.max(10, Math.min(y, 150));
   context.strokeStyle = mapBackground;
   context.lineWidth = 3;
-  context.strokeText(text, center, baseline);
-  context.fillStyle = mapColors[tone];
-  context.fillText(text, center, baseline);
+  let left = center - width / 2;
+  for (const part of parts) {
+    const middle = left + part.width / 2;
+    context.font = part.font;
+    context.strokeText(part.text, middle, baseline);
+    context.fillStyle = colors[part.kind] || mapColors[tone];
+    context.fillText(part.text, middle, baseline);
+    left += part.width;
+  }
 }
 
 export function drawNavigationMap(canvas, hint) {
@@ -90,10 +107,15 @@ export function drawNavigationMap(canvas, hint) {
 
   context.textAlign = 'center';
   context.textBaseline = 'middle';
+  const style = getComputedStyle(canvas);
+  const labelColors = Object.fromEntries(Object.entries(labelColorVariables).map(([kind, variable]) =>
+    [kind, style.getPropertyValue(variable).trim()]));
   for (const { at: [x, y], text, tone } of hint.labels || []) {
-    mapLabel(context, text, x, y, tone);
+    mapLabel(context, text, x, y, tone, labelColors);
   }
-  for (const [index, { at: [x, y], tone, label }] of hint.markers.entries()) {
+  for (const [index, { at, tone, label }] of hint.markers.entries()) {
+    if (!at) continue;
+    const [x, y] = at;
     context.font = 'bold 11px system-ui, sans-serif';
     context.lineWidth = 1.5;
     context.beginPath();
@@ -104,6 +126,6 @@ export function drawNavigationMap(canvas, hint) {
     context.stroke();
     context.fillStyle = mapColors[tone];
     context.fillText(index + 1, x, y + 0.5);
-    if (label) mapLabel(context, label, x, y < 27 ? y + 19 : y - 16, tone);
+    if (label) mapLabel(context, label, x, y < 27 ? y + 19 : y - 16, tone, labelColors);
   }
 }
