@@ -21,6 +21,7 @@ const stepKinds = {
   town: 'Город',
   reward: 'Постоянная награда',
   optional: 'По желанию',
+  conditional: 'По журналу заданий',
 };
 const guide = element('guide-dialog');
 const reset = element('reset-dialog');
@@ -209,6 +210,7 @@ function renderStage(position) {
   const rewards = act.rewards.filter(({ step: owner }) => owner === step.id);
   const tip = tips[step.tip];
   const hint = navigation[step.navigation];
+  const canSkip = step.kind === 'optional' || step.kind === 'conditional';
   const proceedLabel = run.completed.includes(step.id) ? 'Дальше' : 'Готово, дальше';
   stage.innerHTML = `
     <article class="card panel${hint ? ' card-with-map' : ''}">
@@ -233,7 +235,7 @@ function renderStage(position) {
         <div><h2>Дальше по маршруту</h2><strong>${next ? escape(next.routeLabel ?? next.name) : `Итоги акта ${act.roman}`}</strong></div>
         <div class="actions">
           ${previous ? goButton(previous.id, 'Назад') : ''}
-          ${atCurrent && step.kind === 'optional' ? '<button type="button" class="text-button" id="skip-step">Пропустить</button>' : ''}
+          ${atCurrent && canSkip ? `<button type="button" class="text-button" id="skip-step">${step.kind === 'conditional' ? 'Пропустить, если нет цели' : 'Пропустить'}</button>` : ''}
           <button type="button" class="button button-primary" id="primary-action">${atCurrent ? proceedLabel : 'Сделать текущим'}</button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { actTwoNavigation } from './act-2-navigation.js';
 import { actThreeNavigation } from './act-3-navigation.js';
+import { actFourNavigation } from './act-4-navigation.js';
 import { source } from './source-link.js';
 
 const layoutGuide = 'https://mobalytics.gg/poe-2/guides/campaign-layout-act-1';
@@ -10,6 +11,7 @@ const actDatabase = 'https://poe2db.tw/Act_1';
 export const navigation = {
   ...actTwoNavigation,
   ...actThreeNavigation,
+  ...actFourNavigation,
   riverbank: {
     title: 'Вдоль реки к выходу',
     caption: 'Следуй вдоль реки. Оружие и большой сундук с камнем встретятся до босса.',

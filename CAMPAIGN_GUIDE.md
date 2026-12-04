@@ -790,42 +790,42 @@ Lesser Jeweller's Orb является крайне полезным гаран�
 ### 8.1. Рекомендуемый порядок островов
 
 1. **Kedge Bay → Journey's End** — Ранние пассивные очки
-2. **Isle of Kin → Volcanic Warrens** — Опыт, экипировка, сюжетный фрагмент
-3. **Whakapanu Island → Singing Caverns** — Сюжетный фрагмент и Shark Fin
+2. **Isle of Kin → Volcanic Warrens** — Опыт, экипировка и цель по журналу
+3. **Whakapanu Island → Singing Caverns** — Shark Fin и цель по журналу
 4. **Abandoned Prison → Solitary Confinement** — Бонус восстановления фласок
 5. **Shrike Island** — Завершение островных целей
-6. **Eye of Hinekora → Halls of the Dead** — Татуировки, мана и пассивные очки
+6. **Eye of Hinekora → Halls of the Dead → Trial of the Ancestors** — Татуировки, мана и пассивные очки
 7. **Arastas → The Excavation** — Валюта, опыт и сюжет
 8. **Ngakanu → Heart of the Tribe** — Защитный бонус и финальный босс
 
-Это один из вариантов оптимального порядка с приоритетом опыта и ранних усилений. Если испытываешь сложности с выживаемостью, можно раньше посетить Abandoned Prison.
+Это ориентир с приоритетом ранних пассивных очков. Можно раньше посетить Abandoned Prison за благословением фласки или отправиться в Eye of Hinekora сразу после освобождения Matiki. На карте мира проверь, где искать три части оружия и Matiki. Четыре Torn Map Pieces нужны для отдельного острова Plunder’s Point. [Odealo — порядок островов и цели на карте](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-4-walkthrough#:~:text=Check%20the%20quest%20markers%20on%20your%20World%20Map).
 
 ### 8.2. Полный маршрут и ориентиры
 
 | Локация                | Что делать                                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------------------ |
-| Kingsmarch             | Получить Boat Charter у Rog и передать Makoru. Открыть торговые функции Ange               |
+| Kingsmarch             | Получить Boat Charter у Rog и передать Makoru. Начать Dark Mists у Tujen перед отплытием   |
 | Kedge Bay              | Забрать фрагмент карты и двигаться по линейному маршруту                                   |
 | Journey's End          | Captain Hartlin → Verisium Ingots → Dannig → Spikes → Omniphobia → Tujen. Получить +2 очка |
-| Isle of Kin            | Двигаться от пристани вглубь острова. Забрать фрагмент карты возле разбитого корабля       |
-| Volcanic Warrens       | Двигаться вдоль стены, победить Krutog. Забрать сюжетный фрагмент                          |
+| Isle of Kin            | Пройти карьер и искать выход у дальней стены. Фрагмент карты у Flayed Sailor             |
+| Volcanic Warrens       | Следовать по крупным проходам к Krutog и проверять цель по журналу                        |
 | Whakapanu Island       | Искать Shark Fin, Petrified Pirate и вход в Singing Caverns                                |
 | Singing Caverns        | Двигаться по кольцевой локации к Diamora. Поговорить с освобождённым NPC                   |
 | Abandoned Prison       | Найти часовню и проход в Solitary Confinement                                              |
-| Solitary Confinement   | Следовать линейному маршруту, убить The Prisoner                                           |
+| Solitary Confinement   | Вдоль стены с волнами. Использовать баллисту, когда The Prisoner восстанавливает здоровье |
 | Shrike Island          | Двигаться вдоль периметра, найти фрагмент карты и выполнить сюжетную цель                  |
-| Eye of Hinekora        | Пройти испытания, получить бонус маны у Navali                                             |
+| Eye of Hinekora        | После трёх испытаний свернуть к Navali’s Rest в The Silent Hall ради бонуса маны            |
 | Halls of the Dead      | Получить три татуировки и убить Yama the White                                             |
-| Trial of the Ancestors | Получить Tattoo of Hinekora ради +2 пассивных очков                                        |
+| Trial of the Ancestors | Обменять Silver Coin у Navali и использовать Tattoo of Hinekora ради +2 пассивных очков   |
 | Plunder's Point        | Необязательное ответвление за четыре фрагмента карты                                       |
-| Deserted Post          | Необязательное открытие возможностей Runeforging                                           |
+| Deserted Post          | Завершить The Runeseeker у Farrow для открытия Verisium Anvil                              |
 | Shoreline Hideout      | Открыть убежище через Ange, если это первый персонаж лиги                                  |
-| Arastas                | Пройти сюжетную цепочку, забрать валюту из колоколов                                       |
+| Arastas                | Пройти сюжетную цепочку. Evening Bell даёт 3 Exalted Orbs, Morning Bell — 3 Regal Orbs     |
 | The Excavation         | Убить Benedictus, завершить сюжетное событие                                               |
-| Ngakanu                | Передать Shark Fin, выбрать защитный бонус                                                 |
+| Ngakanu                | Передать Shark Fin Kaimana, использовать урок и пройти через пролом за первым домом       |
 | Heart of the Tribe     | Убить Tavakai                                                                              |
 
-Маршрут четвёртого акта сверялся с руководством Odealo от 3 декабря и базой PoE2DB.
+Ориентиры, переходы и награды сверены 4 декабря 2026 года для **0.5.5h**, обычной кампании новым персонажем. [Карты Odealo от 3 декабря](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-4-walkthrough), [PoE2DB — акт IV](https://poe2db.tw/us/Act_4), [патчноут 0.5.5 — The Runeseeker](https://www.pathofexile.com/forum/view-thread/4000864#:~:text=The%20Verisium%20Anvil%20is%20now%20unlocked).
 
 ### 8.3. Что особенно важно не пропустить
 
