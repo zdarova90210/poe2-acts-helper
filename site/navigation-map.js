@@ -1,8 +1,8 @@
 export const mapColors = {
-  blue: '#80c7ec',
-  green: '#9adcbd',
+  blue: '#469fdd',
+  green: '#57af5b',
   gold: '#e8bd79',
-  red: '#f29b94',
+  red: '#ef6f6f',
 };
 
 const mapBackground = '#191718';
