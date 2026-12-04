@@ -480,7 +480,14 @@ dialog::backdrop { background: #000000b8; }
 .guide-points { margin: .6rem 0; padding-left: 1.1rem; color: var(--muted); font-size: .94rem; }
 .guide-points li + li { margin-top: .42rem; }
 .guide-points strong { color: var(--text); }
+.guide-points strong[data-rarity="normal"] { color: #fff; }
+.guide-points strong[data-rarity="magic"] { color: #a1cdec; }
+.guide-points strong[data-rarity="rare"] { color: #f7d879; }
 .guide-links { display: flex; flex-wrap: wrap; gap: .25rem .85rem; margin: .65rem 0 0; padding: 0; list-style: none; font-size: .875rem; }
+#topic-resources { grid-column: 1 / -1; }
+.guide-resources { display: grid; gap: .85rem 1.25rem; margin: .2rem 0 0; padding: 0; list-style: none; }
+.guide-resources p { margin-top: .1rem; color: var(--muted); font-size: .875rem; }
+.guide-resources .guide-links { margin-top: .2rem; }
 .guide-empty:not(:empty) { padding: .5rem 0; }
 .guide-version { margin-top: .8rem; color: var(--muted); font-size: .875rem; }
 .reset-dialog { padding: 1.25rem; max-width: min(440px, calc(100% - 1.5rem)); }
@@ -488,7 +495,7 @@ dialog::backdrop { background: #000000b8; }
 .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 
 @media (min-width: 700px) {
-  .guide-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-topics, .guide-resources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1090px) {

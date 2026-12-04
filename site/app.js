@@ -46,11 +46,13 @@ element('guide-topics').innerHTML = guideTopics.map(([id, tip]) => `
   <details class="guide-topic" id="topic-${id}" name="guide-topic">
     <summary id="topic-${id}-heading">${escape(tip.label)}</summary>
     <div class="guide-topic-body">
-      <p class="guide-summary">${guideText(tip.summary)}</p>
-      <ul class="guide-points">${tip.points.map(([label, text]) => `
-        <li><strong>${escape(label)}</strong> — ${guideText(text)}</li>
-      `).join('')}</ul>
-      ${tip.links?.length ? `<ul class="guide-links">${tip.links.map((link) => `<li>${externalLink(link)}</li>`).join('')}</ul>` : ''}
+      ${tip.resources ? guideResources(tip.resources) : `
+        <p class="guide-summary">${guideText(tip.summary)}</p>
+        <ul class="guide-points">${tip.points.map(([label, text, rarity]) => `
+          <li><strong${rarity ? ` data-rarity="${escape(rarity)}"` : ''}>${escape(label)}</strong> — ${guideText(text)}</li>
+        `).join('')}</ul>
+        ${guideLinks(tip.links)}
+      `}
     </div>
   </details>
 `).join('');
@@ -59,11 +61,39 @@ element('guide-version').textContent = `Обычная кампания ${tipRev
 
 const searchableTips = guideTopics.map(([id, tip]) => [
   element(`topic-${id}`),
-  normalizeGuideText([tip.label, tip.summary, ...tip.points.flat(), tip.keywords].join(' ')),
+  normalizeGuideText([
+    tip.label,
+    tip.summary,
+    ...(tip.points?.flat() ?? []),
+    ...(tip.resources?.flatMap(({ title, description, links }) => [
+      title, description, ...links.map(([label]) => label),
+    ]) ?? []),
+    tip.keywords,
+  ].join(' ')),
 ]);
 
-function externalLink([title, url]) {
-  return `<a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(title)}</a>`;
+function externalLink([title, url], context) {
+  const label = context ? ` aria-label="${escape(`${title} · ${context}`)}"` : '';
+  return `<a href="${escape(url)}" target="_blank" rel="noreferrer"${label}>${escape(title)}</a>`;
+}
+
+function guideLinks(links, context) {
+  if (!links?.length) return '';
+  return `<ul class="guide-links">${links.map((link) => `<li>${externalLink(link, context)}</li>`).join('')}</ul>`;
+}
+
+function guideResources(resources) {
+  return `
+    <ul class="guide-resources">
+      ${resources.map(({ title, description, links }) => `
+        <li>
+          <strong>${escape(title)}</strong>
+          <p>${escape(description)}</p>
+          ${guideLinks(links, title)}
+        </li>
+      `).join('')}
+    </ul>
+  `;
 }
 
 function guideText(text) {

@@ -3,16 +3,100 @@ import { source } from './source-link.js';
 
 export const tipReview = { patch: '0.5.5h', date: '4 декабря 2026' };
 
+const vendorSearchLink = ['Генератор poe2.re', 'https://poe2.re/vendor'];
+
 export const tips = {
+  resources: {
+    label: 'Полезные ссылки',
+    keywords: 'сайты инструменты база фильтр торговля трейд крафт билды оверлей regex регэксп регекс',
+    resources: [
+      {
+        title: 'Официальная торговля PoE 2',
+        description: 'Официальная площадка для торговли между игроками PoE 2 с фильтрами по свойствам, требованиям и цене предметов.',
+        links: [
+          ['EN', 'https://www.pathofexile.com/trade2/'],
+          ['RU', 'https://ru.pathofexile.com/trade2/'],
+        ],
+      },
+      {
+        title: 'PoE2DB',
+        description: 'Обширная база данных по Path of Exile 2. Охватывает предметы, умения, пассивное древо, монстров, локации, задания и игровые механики.',
+        links: [
+          ['EN', 'https://poe2db.tw/us/'],
+          ['RU', 'https://poe2db.tw/ru/'],
+        ],
+      },
+      {
+        title: 'PoE Overlay II',
+        description: 'Оверлей для Windows с подсказками по кампании, оценкой предметов и поиском на рынке. Версия Standalone работает без Overwolf. В приложении есть русский язык.',
+        links: [['Страница загрузки', 'https://www.poeoverlay.com/download/poe-overlay-ii']],
+      },
+      {
+        title: 'poe.ninja',
+        description: 'Статистика билдов и экономики PoE 2. Показывает экипировку, умения и пассивные деревья персонажей, а также рыночные цены.',
+        links: [
+          ['EN', 'https://poe.ninja/poe2/builds'],
+          ['RU', 'https://poe.ninja/ru/poe2/builds'],
+        ],
+      },
+      {
+        title: 'Craft of Exile 2',
+        description: 'Калькулятор вероятностей и симулятор крафта предметов. Русский язык доступен в меню Languages.',
+        links: [['Новая версия для PoE 2', 'https://beta.craftofexile.com/?game=poe2']],
+      },
+      {
+        title: 'FilterBlade',
+        description: 'Редактор фильтров добычи NeverSink с настройками видимости, подсветки и звуков для разных предметов.',
+        links: [['Редактор для PoE 2', 'https://www.filterblade.xyz/?game=Poe2']],
+      },
+      {
+        title: 'poe2.re',
+        description: 'Генератор строк поиска по свойствам предметов в магазине. Поддерживает английский и русский языки игрового клиента.',
+        links: [vendorSearchLink],
+      },
+      {
+        title: 'Path of Building 2 Community',
+        description: 'Десктопный планировщик билдов с деревом пассивных умений, настройкой экипировки и расчётами урона и защиты.',
+        links: [
+          ['Скачать PoB 2', 'https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases'],
+          ['Древо в браузере · RU', 'https://poe.ninja/ru/poe2/passive-skill-tree'],
+        ],
+      },
+      {
+        title: 'vaal.tools',
+        description: 'Справочник по предметам, умениям и механикам PoE 2 с архивом патчноутов и фильтром изменений по билду из PoB.',
+        links: [
+          ['Патчноуты · EN', 'https://vaal.tools/patch-notes/'],
+          ['База · EN', 'https://vaal.tools/'],
+        ],
+      },
+    ],
+  },
   packs: {
     label: 'Какие пачки убивать',
-    summary: 'В первую очередь убивай синие пачки по пути. Магические монстры обычно дают больше опыта за убийство, чем обычные.',
+    summary: 'В первую очередь убивай магические пачки по пути, если бои идут быстро.',
     points: [
-      ['Белые', 'Бей плотную группу, если накрываешь её одним-двумя применениями умения. Одиночных пропускай, если они не мешают пройти.'],
-      ['Жёлтые', 'Редкого монстра по пути стоит убить, если бой быстрый. Если он долго живёт и не нужен для задания или награды, двигайся дальше.'],
+      ['Синие', 'Магические монстры обычно дают больше опыта за убийство, чем обычные.', 'magic'],
+      ['Белые', 'Бей плотную группу, если накрываешь её одним-двумя применениями умения. Одиночных пропускай, если они не мешают пройти.', 'normal'],
+      ['Жёлтые', 'Редкого монстра по пути стоит убить, если бой быстрый. Если он долго живёт и не нужен для задания или награды, двигайся дальше.', 'rare'],
     ],
     keywords: 'мобы монстры зачистка прокачка xp exp',
     links: [source('Опыт в кампании', 'https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-campaign-exp', 'There is a guaranteed magic pack')],
+  },
+  gold: {
+    label: 'Золото и опознание',
+    summary: 'Если нужно золото, опознавай жёлтые вещи перед продажей. Опознанные редкие вещи стоят дороже.',
+    points: [
+      ['Свитки мудрости', 'В начале I акта используй Scroll of Wisdom прежде всего на жёлтых вещах. Синие опознавай, если они могут улучшить экипировку.'],
+      ['Бесплатное опознание', 'Когда откроется [[The Hooded One]], нажми по нему Ctrl + ЛКМ, чтобы сразу опознать весь инвентарь.'],
+      ['Обмен на осколки', 'Ctrl + ЛКМ по [[Una]] открывает Disenchant. За синие вещи дают Transmutation Shards, за жёлтые — Regal Shards.'],
+      ['Покупка и продажа', 'Alt + ЛКМ по [[Una]] открывает окно торговли.'],
+    ],
+    keywords: 'продать цена редкие магические идентификация свиток hooded дизэнчант распыление горячие клавиши wisdom',
+    links: [
+      source('Продажа в I акте', 'https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies', 'Identify any rare items'),
+      source('Горячие клавиши для NPC', 'https://mobalytics.gg/poe-2/guides/hotkeys', 'Identify All Items'),
+    ],
   },
   damage: {
     label: 'Мало урона',
@@ -29,8 +113,13 @@ export const tips = {
     points: [
       ['Что искать', 'Для атак начни с оружия нужного типа. В I акте загляни за ним к [[Renly]]. Для заклинаний проверь жезлы и посохи с подходящими бонусами.'],
       ['Когда проверить ещё раз', 'Если урон просел или персонаж дорос до следующей модели оружия. В PoE2DB выбери свой тип оружия и сравни требования к уровню.'],
+      ['Поиск в магазине', 'Введи название базы или часть свойства. Например, movement speed в английском клиенте подсветит вещи с таким бонусом.'],
     ],
-    keywords: 'торговец магазин вендор продавец закупка золото база базы level',
+    keywords: 'торговец магазин вендор продавец закупка золото база базы level подсветка поиск regex регэксп регекс poe2.re',
+    links: [
+      vendorSearchLink,
+      source('Поиск и подсветка предметов', 'https://mobalytics.gg/poe-2/guides/regex', 'Search boxes appear in various parts of PoE 2'),
+    ],
   },
   crafting: {
     label: 'На что тратить сферы',
@@ -42,6 +131,17 @@ export const tips = {
     ],
     keywords: 'крафт валюта орбы сфера орб трансмутка трансмутация аугмент регал экзальт алхимка улучшение roll',
     links: [['Крафт оружия в кампании', 'https://mobalytics.gg/poe-2/guides/campaign-martial-weapon-crafting']],
+  },
+  salvage: {
+    label: 'Что разбирать на верстаке',
+    summary: 'Ненужные вещи с гнёздами или качеством можно пустить в дело на Salvage Bench.',
+    points: [
+      ['До открытия верстака', 'Если в сундуке есть место, отложи такие вещи. Верстак откроется, когда сдашь Smithing Tools [[Renly]] в I акте.'],
+      ['Вещи с гнёздами', 'Разбирай их на Artificer\'s Shards. Из осколков собирается сфера, которая добавляет гнездо. Вставленные руны при разборе уничтожаются.'],
+      ['Вещи с качеством', 'При разборе они дают материалы для улучшения качества. Вид материала зависит от типа вещи.'],
+    ],
+    keywords: 'разбор утилизация верстак сокет гнездо дырка quality salvage artificer кузнечные точильный',
+    links: [['Как работает Salvage Bench', 'https://www.poe2wiki.net/wiki/Salvage_Bench']],
   },
   experience: {
     label: 'Отстаю по уровню',
@@ -72,5 +172,30 @@ export const tips = {
       ['Возврат за наградой', 'После ответвления переместись к открытой точке и продолжай маршрут. Например, открой точку в Ogham Farmlands, если нашёл выход раньше Freythorn.'],
     ],
     keywords: 'передвижение бег сапоги портал waypoint телепорт',
+  },
+  wolf: {
+    label: 'Перекаты волком и Pounce',
+    summary: 'Если удобно переключать наборы оружия, попробуй форму волка для перебежек между боями.',
+    points: [
+      ['Талисман', 'При первом визите в Clearfell Encampment проверь у [[Renly]] недорогой талисман, который можешь надеть. Положи его во второй набор оружия и выбери форму волка.'],
+      ['Перекат без спринта', 'Назначь отдельную клавишу в настройках управления. Удерживай её в форме волка, чтобы двигаться серией прыжков, и возвращай основное оружие перед боем. Так ты избежишь падения из-за удара на спринте. Урон всё ещё можно получить.'],
+      ['Срезки с Pounce', 'Если есть свободный камень умения, попробуй Pounce. Им можно перепрыгнуть завал в Ogham Farmlands, когда он есть, и сократить путь по мостам в Path of Mourning.'],
+    ],
+    keywords: 'волк оборотень рывок перекат спринт прыжок талисман talisman dodge shapeshift werewolf',
+    links: [
+      source('Отдельная клавиша переката · GGG', 'https://www.pathofexile.com/forum/view-thread/3932540', 'Added a dedicated keybind to perform a dodge roll'),
+      source('Талисман и Pounce в I акте', 'https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies', 'Renly usually has a talisman'),
+      source('Срезка в Path of Mourning', 'https://mobalytics.gg/poe-2/guides/guythatdies-how-to-complete-act-2', 'The zone has lots of bridges'),
+    ],
+  },
+  sekhemas: {
+    label: 'Честь в Испытании Сехем',
+    summary: 'Если честь быстро заканчивается, попробуй реликвии с Honour Resistance. Они уменьшают потерю чести при получении урона.',
+    points: [
+      ['Первая попытка', 'Перед стартом поговори с [[Balbala]] в Trial of the Sekhemas и забери стартовую реликвию.'],
+      ['Перед повторной попыткой', 'Если уже нашёл реликвии с Honour Resistance, поставь их на Relic Altar до начала забега.'],
+    ],
+    keywords: 'испытание секхема секхем сехема честь honor sekhemas relic barya восхождение лаба',
+    links: [source('Честь и реликвии в испытании', 'https://mobalytics.gg/poe-2/guides/trial-of-the-sekhemas', 'One way to gain some Honour Resistance')],
   },
 };
