@@ -145,7 +145,7 @@ button { color: inherit; }
   border-bottom: 1px solid var(--border);
 }
 .bulk-control { display: flex; align-items: center; gap: .5rem; font-size: .875rem; cursor: pointer; }
-input[type='checkbox'] { width: 1.05rem; height: 1.05rem; margin: .15rem 0 0; accent-color: var(--accent); flex: 0 0 auto; }
+input[type='checkbox'] { --checkbox-size: 1.05rem; width: var(--checkbox-size); height: var(--checkbox-size); margin: .15rem 0 0; accent-color: var(--accent); flex: 0 0 auto; }
 .steps { max-height: min(61vh, 680px); overflow: auto; padding: .35rem; scrollbar-color: var(--border-strong) transparent; }
 .route-group { padding: .55rem .65rem .15rem; color: var(--muted); font-size: .875rem; }
 .route-step {
@@ -391,8 +391,11 @@ input[type='checkbox'] { width: 1.05rem; height: 1.05rem; margin: .15rem 0 0; ac
 .objective-status, .objective-arrow { color: var(--muted); }
 .objective-status { font-size: .875rem; }
 .objective-outcome { display: inline-flex; align-items: baseline; gap: .38rem; min-width: 0; max-width: 100%; }
-.objective-outcome .reward-check { align-items: center; gap: .35rem; color: var(--green); font-weight: 600; }
-.objective-outcome .reward-check input { margin-top: 0; }
+.objective-outcome .reward-check { align-items: baseline; gap: .35rem; color: var(--green); font-weight: 600; }
+.objective-outcome .reward-check input {
+  align-self: start;
+  margin-block-start: calc((1lh - var(--checkbox-size)) / 2);
+}
 .objective-note { grid-column: 2; color: var(--muted); font-size: .875rem; }
 .step-rewards {
   display: grid;
