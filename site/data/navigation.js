@@ -42,8 +42,8 @@ export const navigation = {
     routes: [{ tone: 'gold', points: [[36, 80], [115, 80], [197, 80], [268, 80]] }],
     markers: [
       { at: [36, 80], tone: 'blue', cue: 'С реки', target: 'Войди в Clearfell Encampment.', label: 'Вход' },
-      { at: [115, 80], tone: 'gold', cue: 'Renly', target: 'Забери камень за победу над The Bloated Miller.', label: 'Renly' },
-      { at: [197, 80], tone: 'green', cue: 'Una', target: 'Начни Secrets in the Dark перед выходом.', label: 'Una' },
+      { at: [115, 80], tone: 'gold', cue: '[[Renly]]', target: 'Забери камень за победу над The Bloated Miller.', label: 'Renly' },
+      { at: [197, 80], tone: 'green', cue: '[[Una]]', target: 'Начни Secrets in the Dark перед выходом.', label: 'Una' },
       { at: [282, 80], tone: 'gold', cue: 'Выход из лагеря', target: 'Тебе нужен Clearfell.', label: 'Выход' },
     ],
   },
@@ -83,7 +83,7 @@ export const navigation = {
     ],
     markers: [
       { at: [36, 89], tone: 'blue', cue: 'Вход из Clearfell', target: 'Можешь пропустить ответвление, если добыча не нужна.', label: 'Clearfell' },
-      { at: [249, 73], tone: 'red', cue: 'The Devourer', target: 'Дополнительный камень умения. Для награды за квест поговори с Renly.', label: 'Арена' },
+      { at: [249, 73], tone: 'red', cue: 'The Devourer', target: 'Дополнительный камень умения. Для награды за квест поговори с [[Renly]].', label: 'Арена' },
     ],
   },
   grelwood: {
@@ -109,7 +109,7 @@ export const navigation = {
   },
   'grelwood-seals': {
     title: 'Вернись к дереву с Runed Spikes',
-    caption: 'Используй уже открытую точку у Tree of Souls. После печатей нужна Una.',
+    caption: 'Используй уже открытую точку у Tree of Souls. После печатей нужна [[Una]].',
     sources: [
       source('Печати, Una и корни — GuyThatDies', actGuide, 'Freeing the Hooded One'),
       source('Возвращение к дереву — PoE2DB', actDatabase, 'The three Runic Seals'),
@@ -118,9 +118,9 @@ export const navigation = {
     tiles: [[210, 94, 58, 32]],
     routes: [{ tone: 'gold', points: [[32, 95], [71, 92], [111, 63], [133, 60], [170, 84], [208, 107], [232, 110]] }],
     markers: [
-      { at: [32, 95], tone: 'blue', cue: 'Renly в лагере', target: 'Возьми Runed Spikes после The Red Vale.', label: 'Renly' },
+      { at: [32, 95], tone: 'blue', cue: '[[Renly]] в Clearfell Encampment', target: 'Сдай Runed Girdles и забери Runed Spikes.', label: 'Renly' },
       { at: [122, 56], tone: 'green', cue: 'Tree of Souls', target: 'Вставь Runed Spikes в Runic Seals.', label: 'Печати' },
-      { at: [244, 110], tone: 'gold', cue: 'Una и The Grim Tangle', target: 'Поговори с Una в городе и призови её у корней, перекрывающих проход.', label: 'Корни' },
+      { at: [244, 110], tone: 'gold', cue: '[[Una]] и The Grim Tangle', target: 'Поговори с [[Una]] в городе и призови её у корней, перекрывающих проход.', label: 'Корни' },
     ],
   },
   'red-vale': {
@@ -145,7 +145,7 @@ export const navigation = {
   },
   'grim-tangle': {
     title: 'От корней по открытому проходу',
-    caption: 'Сначала попроси Una убрать корни. Дальше держись основного прохода, даже если он закручивается.',
+    caption: 'Сначала попроси [[Una]] убрать корни. Дальше держись основного прохода, даже если он закручивается.',
     original: `${layoutGuide}#02479073-0b50-4277-a08e-1ad457bbad30-the-grim-tangle-6`,
     sources: [
       source('Корни и следующий переход — GuyThatDies', actGuide, 'clear the roots with her help'),
@@ -155,7 +155,7 @@ export const navigation = {
       { tone: 'gold', width: 5, points: [[26, 89], [71, 89], [104, 54], [153, 40], [228, 40], [270, 63], [268, 103], [227, 128], [128, 127], [136, 89], [187, 77]] },
     ],
     markers: [
-      { at: [26, 89], tone: 'green', cue: 'Корни у входа', target: 'Призови Una и дождись прохода.', label: 'Вход' },
+      { at: [26, 89], tone: 'green', cue: 'Корни у входа', target: 'Призови [[Una]] и дождись прохода.', label: 'Вход' },
       { at: [270, 94], tone: 'gold', cue: 'Основной проход', target: 'На схеме спиральный вариант. На прямом участке правило то же.', label: 'Проход' },
       { at: [202, 75], tone: 'blue', cue: 'Выход', target: 'Продолжай в Cemetery of the Eternals.', label: 'Выход' },
     ],
@@ -222,7 +222,7 @@ export const navigation = {
     tip: 'Встретил Forgotten Riches с рычагом? Можешь спуститься за камнем поддержки.',
   },
   'memorial-gate': {
-    title: 'От точки перехода к Lachlann',
+    title: 'От точки перехода к [[Lachlann]]',
     caption: 'Вернись с двумя частями ключа. Ворота рядом с точкой перехода кладбища.',
     sources: [
       source('Обе части и Memorial Gate — PoE2DB', actDatabase, 'Memorial Gate'),
@@ -290,8 +290,8 @@ export const navigation = {
     labels: [{ at: [183, 108], text: 'Алтарь', tone: 'green' }],
   },
   'ogham-farmlands': {
-    title: 'Как узнать дом Una',
-    caption: 'Держись дороги. Телеги поперёк прохода и длинное строение — ориентиры к хижине Una.',
+    title: 'Как узнать дом [[Una]]',
+    caption: 'Держись дороги. Телеги поперёк прохода и длинное строение — ориентиры к хижине [[Una]].',
     original: `${layoutGuide}#f396128c-5a03-4bb1-8999-6667628e8f54-ogham-farmlands-12`,
     sources: [
       ['Скриншот ориентира у Mobalytics', `${layoutGuide}#:~:text=behind%20a%20long%20hut`],
@@ -328,7 +328,7 @@ export const navigation = {
     markers: [
       { at: [37, 124], tone: 'gold', cue: 'Вход', target: 'Смотри вглубь деревни и оставляй внешнюю стену справа.', label: 'Вход' },
       { at: [94, 104], tone: 'blue', cue: 'Боковая комната с контрольной точкой', target: 'Здесь ищи Smithing Tools. Если прошёл мимо, от точки перехода проверь левую стену в сторону входа.', label: 'Мастерская' },
-      { at: [253, 36], tone: 'red', cue: 'Арена The Executioner', target: 'После боя освободи Leitis. Потом иди в The Manor Ramparts.', label: 'Executioner' },
+      { at: [253, 36], tone: 'red', cue: 'Арена The Executioner', target: 'После боя освободи [[Leitis]]. Потом иди в The Manor Ramparts.', label: 'Executioner' },
     ],
     labels: [{ at: [215, 73], text: 'Точка перехода', tone: 'blue' }],
   },

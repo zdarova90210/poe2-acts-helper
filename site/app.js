@@ -43,14 +43,16 @@ element('patch-note').textContent =
 
 const guideTopics = Object.entries(tips);
 element('guide-topics').innerHTML = guideTopics.map(([id, tip]) => `
-  <article class="guide-topic" id="topic-${id}" aria-labelledby="topic-${id}-heading">
-    <h3 id="topic-${id}-heading" tabindex="-1">${escape(tip.label)}</h3>
-    <p class="guide-summary">${escape(tip.summary)}</p>
-    <ul class="guide-points">${tip.points.map(([label, text]) => `
-      <li><strong>${escape(label)}</strong> — ${escape(text)}</li>
-    `).join('')}</ul>
-    ${tip.links?.length ? `<ul class="guide-links">${tip.links.map((link) => `<li>${externalLink(link)}</li>`).join('')}</ul>` : ''}
-  </article>
+  <details class="guide-topic" id="topic-${id}" name="guide-topic">
+    <summary id="topic-${id}-heading">${escape(tip.label)}</summary>
+    <div class="guide-topic-body">
+      <p class="guide-summary">${guideText(tip.summary)}</p>
+      <ul class="guide-points">${tip.points.map(([label, text]) => `
+        <li><strong>${escape(label)}</strong> — ${guideText(text)}</li>
+      `).join('')}</ul>
+      ${tip.links?.length ? `<ul class="guide-links">${tip.links.map((link) => `<li>${externalLink(link)}</li>`).join('')}</ul>` : ''}
+    </div>
+  </details>
 `).join('');
 const guideReviewNote = tipReview.patch === campaign.targetPatch ? '' : ` · для ${campaign.targetPatch} нужна сверка`;
 element('guide-version').textContent = `Обычная кампания ${tipReview.patch} · проверено ${tipReview.date}${guideReviewNote}`;
@@ -62,6 +64,11 @@ const searchableTips = guideTopics.map(([id, tip]) => [
 
 function externalLink([title, url]) {
   return `<a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(title)}</a>`;
+}
+
+function guideText(text) {
+  // Double brackets mark names of NPCs in the guide copy.
+  return escape(text).replace(/\[\[([^\r\n]+?)\]\]/g, '<b class="npc-name">$1</b>');
 }
 
 function normalizeGuideText(text) {
@@ -83,7 +90,7 @@ function filterGuide() {
 guideSearch.addEventListener('input', filterGuide);
 
 function goButton(id, text, className = 'button') {
-  return `<button type="button" class="${className}" data-go="${id}">${escape(text)}</button>`;
+  return `<button type="button" class="${className}" data-go="${id}">${guideText(text)}</button>`;
 }
 
 function benefit(reward) {
@@ -106,7 +113,7 @@ function objectiveRow(objective, rewards, status) {
   const reward = rewards.find(({ id }) => id === objective.reward);
   const label = objectiveLabels[objective.kind];
   const name = objective.name ?? reward?.name;
-  let result = escape(objective.result ?? '');
+  let result = guideText(objective.result ?? '');
   if (objective.item) result = `<strong class="objective-item">${escape(objective.item)}</strong>`;
   if (reward) {
     result = rewardCheck(reward, 'step', run.claimed.includes(reward.id),
@@ -125,7 +132,7 @@ function objectiveRow(objective, rewards, status) {
           <span class="objective-arrow" aria-hidden="true">→</span>${result}
         </span>` : ''}
       </div>
-      ${objective.note ? `<p class="objective-note">${escape(objective.note)}</p>` : ''}
+      ${objective.note ? `<p class="objective-note">${guideText(objective.note)}</p>` : ''}
     </li>
   `;
 }
@@ -242,10 +249,10 @@ function navigationFigure(hint, act) {
     <figure class="navigation-map panel" aria-labelledby="navigation-heading">
       <figcaption>
         <div class="map-heading">
-          <h2 id="navigation-heading">${escape(hint.title)}</h2>
+          <h2 id="navigation-heading">${guideText(hint.title)}</h2>
           ${hint.original ? `<a href="${escape(hint.original)}" target="_blank" rel="noreferrer">Карта у автора</a>` : ''}
         </div>
-        <p>${escape(hint.caption)}</p>
+        <p>${guideText(hint.caption)}</p>
       </figcaption>
       <div class="map-content">
         <canvas id="navigation-canvas" width="640" height="320" aria-hidden="true"></canvas>
@@ -254,14 +261,14 @@ function navigationFigure(hint, act) {
             <li>
               <span class="map-marker" style="--marker-color:${mapColors[tone]}" aria-hidden="true">${index + 1}</span>
               <div>
-                ${step ? goButton(step, cue, 'text-button map-step-link') : `<strong>${escape(cue)}</strong>`}
-                <span>${escape(target)}</span>
+                ${step ? goButton(step, cue, 'text-button map-step-link') : `<strong>${guideText(cue)}</strong>`}
+                <span>${guideText(target)}</span>
               </div>
             </li>
           `).join('')}
         </ol>
       </div>
-      ${hint.tip ? `<p class="map-tip">${escape(hint.tip)}</p>` : ''}
+      ${hint.tip ? `<p class="map-tip">${guideText(hint.tip)}</p>` : ''}
       <details class="sources map-sources">
         <summary>Источники и версия</summary>
         <p>Акт ${act.roman} · обычное прохождение · ${campaign.previewPatch}. Сверено по источникам ${campaign.reviewedOn}. Для ${campaign.targetPatch} требуется сверка.</p>
@@ -320,11 +327,11 @@ function renderStage(position) {
       </div>
       ${locationLevels(step)}
       <div class="step-main">
-        ${step.task ? `<p class="task">${escape(step.task)}</p>` : ''}
+        ${step.task ? `<p class="task">${guideText(step.task)}</p>` : ''}
         ${objectives.length ? `<ul class="objective-list" aria-label="Цели в локации">
           ${objectives.map((objective) => objectiveRow(objective, rewards, status)).join('')}
         </ul>` : ''}
-        ${step.detail ? `<p class="detail">${escape(step.detail)}</p>` : ''}
+        ${step.detail ? `<p class="detail">${guideText(step.detail)}</p>` : ''}
       </div>
       ${standaloneRewards.length ? `<div class="step-rewards">${standaloneRewards.map((reward) => rewardCheck(
         reward, 'step', run.claimed.includes(reward.id),
@@ -343,7 +350,7 @@ function renderStage(position) {
     </article>
     ${hint ? navigationFigure(hint, act) : ''}
     ${tip ? `<aside class="step-tip">
-      <div><strong>${escape(tip.label)}</strong><p>${escape(tip.summary)}</p></div>
+      <div><strong>${escape(tip.label)}</strong><p>${guideText(tip.summary)}</p></div>
       <button type="button" class="text-button" data-guide="${step.tip}">Подробнее</button>
     </aside>` : ''}
     ${sources(act)}
@@ -389,11 +396,13 @@ function update(next, force = false) {
 
 function showGuide(topicId) {
   guideSearch.value = '';
+  for (const [card] of searchableTips) card.open = false;
   guide.showModal();
   filterGuide();
   const topic = element(`topic-${topicId}`);
   if (topic) {
-    topic.querySelector('h3').focus({ preventScroll: true });
+    topic.open = true;
+    topic.querySelector('summary').focus({ preventScroll: true });
     topic.scrollIntoView({ block: 'start' });
   }
 }

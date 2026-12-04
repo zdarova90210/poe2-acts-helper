@@ -10,7 +10,7 @@ const leaguePatch = 'https://www.pathofexile.com/forum/view-thread/4000864';
 export const actFourNavigation = {
   kingsmarch: {
     title: 'Куда плыть за сюжетом и постоянными наградами',
-    caption: 'У Makoru выбирай следующий остров по отметкам на карте мира. По пути за частями оружия можно забрать ранние очки и освободить Matiki.',
+    caption: 'У [[Makoru]] выбирай следующий остров по отметкам на карте мира. По пути за частями оружия можно забрать ранние очки и освободить [[Matiki]].',
     sources: [
       source('Boat Charter и Tujen — Odealo', maps, 'Pick up the Boat Charter from Rog'),
       source('Цели на карте островов — Odealo', maps, 'Check the quest markers on your World Map'),
@@ -23,10 +23,10 @@ export const actFourNavigation = {
       { tone: 'blue', dashed: true, points: [[99, 84], [121, 107], [147, 121]] },
     ],
     markers: [
-      { at: [50, 84], tone: 'blue', cue: 'Корабль Makoru', target: 'На карте мира проверь квестовые отметки, прежде чем выбирать следующий остров.', label: 'Makoru' },
+      { at: [50, 84], tone: 'blue', cue: 'Корабль [[Makoru]]', target: 'На карте мира проверь квестовые отметки, прежде чем выбирать следующий остров.', label: 'Makoru' },
       { at: [156, 41], tone: 'green', cue: 'Kedge Bay → Journey’s End', target: 'Удобно начать здесь ради двух пассивных очков за Dark Mists.', step: 'kedge-bay', label: '+2 очка' },
-      { at: [156, 123], tone: 'blue', cue: 'Matiki → Eye of Hinekora', target: 'Найди остров с Matiki по карте или журналу. После освобождения поговори с ним, чтобы открыть ветку постоянных наград.', step: 'eye-hinekora', label: 'Matiki' },
-      { at: [271, 84], tone: 'gold', cue: 'Три части оружия → Arastas', target: 'Собери части по меткам The Search и поговори с The Hooded One в Kingsmarch.', step: 'arastas', label: 'Сюжет' },
+      { at: [156, 123], tone: 'blue', cue: '[[Matiki]] → Eye of Hinekora', target: 'Найди остров с [[Matiki]] по карте или журналу. После освобождения поговори с ним, чтобы открыть ветку постоянных наград.', step: 'eye-hinekora', label: 'Matiki' },
+      { at: [271, 84], tone: 'gold', cue: 'Три части оружия → Arastas', target: 'Собери части по меткам The Search и поговори с [[The Hooded One]] в Kingsmarch.', step: 'arastas', label: 'Сюжет' },
     ],
     tip: 'Обрывки карты открывают Plunder’s Point. Если нужен бонус фласки, можно раньше посетить Abandoned Prison.',
   },
@@ -47,13 +47,13 @@ export const actFourNavigation = {
     markers: [
       { at: [32, 131], tone: 'blue', cue: 'От корабля', target: 'Продолжай вдоль берега в сторону следующей большой бухты.', label: 'Берег' },
       { at: [161, 83], tone: 'green', cue: 'Smuggler’s Stash у контрольной точки', target: 'Открой Dead Man’s Chest ради Torn Map Piece, если собираешь карту для Plunder’s Point.', label: 'Сундук?' },
-      { at: [284, 47], tone: 'gold', cue: 'Journey’s End', target: 'Переход в следующую бухту ведёт к заданиям Freya и Tujen.', step: 'journeys-end', label: 'Выход' },
+      { at: [284, 47], tone: 'gold', cue: 'Journey’s End', target: 'Переход в следующую бухту ведёт к заданиям [[Freya]] и [[Tujen]].', step: 'journeys-end', label: 'Выход' },
     ],
     tip: 'Если увидишь сундук на разбитом корабле, он даёт Lesser Jeweller’s Orb. Забирай, если нужен ещё один слот поддержки.',
   },
   'journeys-end': {
     title: 'Dark Mists проходит в два визита',
-    caption: 'Встретив Freya Hartlin, призови Tujen. Активируй путевую точку, чтобы быстро вернуться со шипами.',
+    caption: 'Встретив [[Freya Hartlin]], призови [[Tujen]]. Активируй путевую точку, чтобы быстро вернуться со шипами.',
     original: sourceUrl(maps, "2. Journey's End"),
     sources: [
       source('Freya, Captain Hartlin и повторный визит — Odealo', maps, 'Completing Dark Mists'),
@@ -66,10 +66,10 @@ export const actFourNavigation = {
       { tone: 'green', points: [[149, 128], [101, 126], [52, 109], [45, 64]] },
     ],
     markers: [
-      { at: [45, 51], tone: 'blue', cue: 'Первый визит к Freya', target: 'Призови Tujen и продолжай по основному береговому проходу к Captain Hartlin.', label: 'Freya' },
-      { at: [154, 51], tone: 'red', cue: 'Captain Hartlin', target: 'Победи его и подними Verisium Ingots. Заверши диалог с Freya, если он отмечен в журнале.', label: 'Hartlin' },
-      { at: [268, 78], tone: 'gold', cue: 'Dannig в Kingsmarch', target: 'Обменяй слитки на Verisium Spikes и вернись к Freya.', label: 'Dannig' },
-      { at: [154, 128], tone: 'green', cue: 'Freya’s Totems и Omniphobia', target: 'Используй шипы и победи Omniphobia, Fear Manifest. Забери у Tujen Mist-shrouded Tome и используй его.', label: '+2 очка' },
+      { at: [45, 51], tone: 'blue', cue: 'Первый визит к [[Freya]]', target: 'Призови [[Tujen]] и продолжай по основному береговому проходу к Captain Hartlin.', label: 'Freya' },
+      { at: [154, 51], tone: 'red', cue: 'Captain Hartlin', target: 'Победи его и подними Verisium Ingots. Заверши диалог с [[Freya]], если он отмечен в журнале.', label: 'Hartlin' },
+      { at: [268, 78], tone: 'gold', cue: '[[Dannig]] в Kingsmarch', target: 'Обменяй слитки на Verisium Spikes и вернись к [[Freya]].', label: 'Dannig' },
+      { at: [154, 128], tone: 'green', cue: 'Freya’s Totems и Omniphobia', target: 'Используй шипы и победи Omniphobia, Fear Manifest. Забери у [[Tujen]] Mist-shrouded Tome и используй его.', label: '+2 очка' },
     ],
   },
   'isle-of-kin': {
@@ -110,7 +110,7 @@ export const actFourNavigation = {
     markers: [
       { at: [34, 123], tone: 'blue', cue: 'Широкий ход от входа', target: 'Следуй за главным коридором через изгибы. Короткие карманы проверяй по необходимости.', label: 'Вход' },
       { at: [174, 109], tone: 'green', cue: 'Volcanic Nest у контрольной точки', target: 'Если нужны кольца, проверь боковую комнату с двумя редкими големами.', label: 'Гнездо?' },
-      { at: [280, 54], tone: 'red', cue: 'Krutog, Lord of Kin', target: 'После боя выполни цель по журналу. Если здесь Matiki, освободи его и поговори с ним.', label: 'Krutog' },
+      { at: [280, 54], tone: 'red', cue: 'Krutog, Lord of Kin', target: 'После боя выполни цель по журналу. Если здесь [[Matiki]], освободи его и поговори с ним.', label: 'Krutog' },
     ],
   },
   whakapanu: {
@@ -130,7 +130,7 @@ export const actFourNavigation = {
     ],
     markers: [
       { at: [34, 124], tone: 'blue', cue: 'Причал и контрольная точка', target: 'Возьми за ориентир внешний край с другой стороны от контрольной точки.', label: 'Причал' },
-      { at: [161, 58], tone: 'green', cue: 'Shark Pit', target: 'Победи Great White One и подними Shark Fin. Плавник понадобится Kaimana для постоянного бонуса.', step: 'ngakanu', label: 'Плавник?' },
+      { at: [161, 58], tone: 'green', cue: 'Shark Pit', target: 'Победи Great White One и подними Shark Fin. Плавник понадобится [[Kaimana]] для постоянного бонуса.', step: 'ngakanu', label: 'Плавник?' },
       { at: [270, 67], tone: 'blue', cue: 'Petrified Pirate', target: 'Осмотри пирата ради Torn Map Piece, если собираешь карту. Положение меняется.', label: 'Пират?' },
       { at: [188, 107], tone: 'gold', cue: 'Singing Caverns', target: 'Если дальняя стена пустая, проверь, не загибается ли основной проход обратно к стороне причала.', step: 'singing-caverns', label: 'Пещеры?' },
     ],
@@ -152,8 +152,8 @@ export const actFourNavigation = {
     ],
     markers: [
       { at: [35, 107], tone: 'blue', cue: 'Озеро у входа', target: 'Обходи его по любой стороне. Если озеро небольшое или стоит не по оси входа, продолжай вдоль края.', label: 'Вход' },
-      { at: [272, 68], tone: 'red', cue: 'Diamora, Song of Death', target: 'Ищи арену на дальней стороне. После победы выполни островную цель по журналу, в том числе освобождение Matiki, если он здесь.', label: 'Diamora?' },
-      { at: [249, 146], tone: 'green', cue: 'Узкий отросток к Beckoning Clam', target: 'Если нужна бижутерия, проверь это ответвление. После засады Humming Pearl можно обменять у Rog на редкий амулет.', label: 'Жемчуг?' },
+      { at: [272, 68], tone: 'red', cue: 'Diamora, Song of Death', target: 'Ищи арену на дальней стороне. После победы выполни островную цель по журналу, в том числе освобождение [[Matiki]], если он здесь.', label: 'Diamora?' },
+      { at: [249, 146], tone: 'green', cue: 'Узкий отросток к Beckoning Clam', target: 'Если нужна бижутерия, проверь это ответвление. После засады Humming Pearl можно обменять у [[Rog]] на редкий амулет.', label: 'Жемчуг?' },
     ],
   },
   'abandoned-prison': {
@@ -194,7 +194,7 @@ export const actFourNavigation = {
       { at: [207, 76], tone: 'gold', cue: 'Контрольная точка', target: 'Активируй перед входом к The Prisoner.', label: 'Арена' },
       { at: [270, 70], tone: 'red', cue: 'The Prisoner восстанавливает здоровье', target: 'Когда он станет неуязвим, используй баллисту у края арены, чтобы прервать восстановление.', label: 'The Prisoner' },
     ],
-    tip: 'После боя поговори с The Hooded One, если это указано в журнале, и вернись на корабль.',
+    tip: 'После боя поговори с [[The Hooded One]], если это указано в журнале, и вернись на корабль.',
   },
   'shrike-island': {
     title: 'Через гнездовья к арене наверху',
@@ -213,12 +213,12 @@ export const actFourNavigation = {
     markers: [
       { at: [34, 129], tone: 'blue', cue: 'Начало подъёма вдоль скал', target: 'Держись широкого хода. Короткие петли часто ведут к добыче или возвращаются на тот же путь.', label: 'Вход' },
       { at: [165, 56], tone: 'green', cue: 'Corpse Nest у контрольной точки', target: 'Осмотри Impaled Karui ради Torn Map Piece, если собираешь карту.', label: 'Гнездо?' },
-      { at: [278, 46], tone: 'red', cue: 'Scourge of the Skies', target: 'После победы проверь цель острова по журналу. Если здесь Matiki, освободи его и поговори с ним.', label: 'Арена' },
+      { at: [278, 46], tone: 'red', cue: 'Scourge of the Skies', target: 'После победы проверь цель острова по журналу. Если здесь [[Matiki]], освободи его и поговори с ним.', label: 'Арена' },
     ],
   },
   'eye-hinekora': {
     title: 'После трёх испытаний загляни в The Silent Hall',
-    caption: 'У Well of Passing поговори с Matiki и Navali, затем загляни в колодец. Три испытания открывают развилку дальше.',
+    caption: 'У Well of Passing поговори с [[Matiki]] и [[Navali]], затем загляни в колодец. Три испытания открывают развилку дальше.',
     original: sourceUrl(maps, '10. Eye of Hinekora'),
     sources: [
       source('Три теста и боковой проход к Navali’s Rest — Odealo', maps, 'After the third test, the route branches'),
@@ -231,7 +231,7 @@ export const actFourNavigation = {
       { tone: 'green', points: [[218, 83], [245, 42], [264, 42]] },
     ],
     markers: [
-      { at: [31, 83], tone: 'blue', cue: 'Well of Passing', target: 'После диалогов с Matiki и Navali используй колодец. Дальше проходи испытания по порядку.', label: 'Колодец' },
+      { at: [31, 83], tone: 'blue', cue: 'Well of Passing', target: 'После диалогов с [[Matiki]] и [[Navali]] используй колодец. Дальше проходи испытания по порядку.', label: 'Колодец' },
       { at: [136, 83], tone: 'gold', cue: 'Kaom’s, Maata’s и Rakiata’s Tests of Mettle', target: 'Каждое испытание открывает следующий участок. После третьего проверь обе ветки.', label: '3 испытания' },
       { at: [276, 42], tone: 'green', cue: 'Navali’s Rest в The Silent Hall', target: 'Почти память у алтаря и закончи взаимодействие ради 5% увеличения максимума маны.', label: '+5% маны' },
       { at: [276, 122], tone: 'gold', cue: 'Halls of the Dead', target: 'Здесь начинается отдельная серия боёв за татуировки.', step: 'halls-dead', label: 'В залы' },
@@ -268,13 +268,13 @@ export const actFourNavigation = {
     routes: [{ tone: 'gold', width: 4, points: [[45, 92], [103, 91], [152, 76], [212, 69], [255, 57]] }],
     markers: [
       { at: [45, 92], tone: 'blue', cue: 'Портал после Yama', target: 'Проверь, что подобрал Silver Coin, и войди с ней.', label: 'Монета' },
-      { at: [154, 76], tone: 'gold', cue: 'Navali и Hinekora', target: 'Отдай монету Navali и дослушай Hinekora.', label: 'Диалоги' },
+      { at: [154, 76], tone: 'gold', cue: '[[Navali]] и [[Hinekora]]', target: 'Отдай монету [[Navali]] и дослушай [[Hinekora]].', label: 'Диалоги' },
       { at: [271, 56], tone: 'green', cue: 'Tattoo of Hinekora', target: 'Активируй татуировку в инвентаре. После этого получишь +2 пассивных очка.', label: '+2 очка' },
     ],
   },
   'plunders-point': {
     title: 'Четыре обрывка для отдельного острова',
-    caption: 'Проверь четыре места и отдай обрывки Makoru. По сюжету можно продолжить в Arastas, когда собраны части оружия.',
+    caption: 'Проверь четыре места и отдай обрывки [[Makoru]]. По сюжету можно продолжить в Arastas, когда собраны части оружия.',
     sources: [
       source('Четыре обрывка и места находок — Odealo', maps, 'Four Torn Map Pieces'),
       source('Экспедиция и Deserted Post — Odealo', maps, 'Locate the Deserted Post'),
@@ -292,14 +292,14 @@ export const actFourNavigation = {
       { at: [41, 23], tone: 'blue', cue: 'Kedge Bay', target: 'Dead Man’s Chest у Smuggler’s Stash.', step: 'kedge-bay' },
       { at: [41, 61], tone: 'blue', cue: 'Isle of Kin', target: 'Flayed Sailor в береговом кармане.', step: 'isle-of-kin' },
       { at: [41, 99], tone: 'blue', cue: 'Whakapanu Island', target: 'Petrified Pirate на берегу.', step: 'whakapanu' },
-      { at: [41, 137], tone: 'blue', cue: 'Shrike Island', target: 'Impaled Karui у Corpse Nest. После четвёртого обрывка вернись к Makoru.', step: 'shrike-island' },
-      { at: [276, 81], tone: 'green', cue: 'The Runeseeker', target: 'Начни у Farrow в Kingsmarch. На острове пройди экспедицию с Dannig и заверши задание у Farrow в Deserted Post для Verisium Anvil.', label: 'Наковальня' },
+      { at: [41, 137], tone: 'blue', cue: 'Shrike Island', target: 'Impaled Karui у Corpse Nest. После четвёртого обрывка вернись к [[Makoru]].', step: 'shrike-island' },
+      { at: [276, 81], tone: 'green', cue: 'The Runeseeker', target: 'Начни у Farrow в Kingsmarch. На острове пройди экспедицию с [[Dannig]] и заверши задание у Farrow в Deserted Post для Verisium Anvil.', label: 'Наковальня' },
     ],
     labels: [{ at: [178, 81], text: 'Makoru', tone: 'gold' }],
   },
   arastas: {
     title: 'Два колокола по разные стороны гребня',
-    caption: 'После трёх частей оружия поговори с The Hooded One в Kingsmarch и отправляйся с Makoru в Arastas.',
+    caption: 'После трёх частей оружия поговори с [[The Hooded One]] в Kingsmarch и отправляйся с [[Makoru]] в Arastas.',
     original: sourceUrl(maps, '14. Arastas'),
     sources: [
       source('Пропуск в Arastas и сюжетные действия — данные квеста', mainQuest, 'Travel to Arastas'),
@@ -313,7 +313,7 @@ export const actFourNavigation = {
       { tone: 'green', dashed: true, points: [[152, 53], [165, 74], [186, 107], [234, 91], [252, 79]] },
     ],
     markers: [
-      { at: [47, 96], tone: 'blue', cue: 'Missionary Lorandis в начале', target: 'Следуй за ним в часовню, сломай барьер и переживи засаду. Затем выйди на гребень.', label: 'Часовня' },
+      { at: [47, 96], tone: 'blue', cue: '[[Missionary Lorandis]] в начале', target: 'Следуй за ним в часовню, сломай барьер и переживи засаду. Затем выйди на гребень.', label: 'Часовня' },
       { at: [147, 51], tone: 'green', cue: 'Evening Bell у контрольной точки', target: 'Ищи со стороны стены на гребне. Позвони ради 3 Exalted Orbs.', label: '3 Exalted' },
       { at: [186, 111], tone: 'green', cue: 'Morning Bell на другой стороне', target: 'Проверь сторону площади примерно напротив Evening Bell. Позвони ради 3 Regal Orbs.', label: '3 Regal' },
       { at: [279, 76], tone: 'red', cue: 'Torvian, Hand of the Saviour', target: 'Вернись на главный путь к арене. За ней вход в The Excavation.', step: 'excavation', label: 'Torvian' },
@@ -342,13 +342,13 @@ export const actFourNavigation = {
     markers: [
       { at: [38, 120], tone: 'blue', cue: 'Первая секция раскопок', target: 'Ищи выход к центральному узлу у дальней стороны.', label: 'Вход' },
       { at: [160, 82], tone: 'green', cue: 'Узел с контрольной точкой', target: 'Активируй её и перейди во вторую секцию. Там проверь дальние стены.', label: 'Узел' },
-      { at: [273, 51], tone: 'red', cue: 'Benedictus, First Herald of Utopia', target: 'После боя зайди в Excavated Site и досмотри сцену у Precursor Forge. Затем поговори с The Hooded One.', label: 'Benedictus' },
+      { at: [273, 51], tone: 'red', cue: 'Benedictus, First Herald of Utopia', target: 'После боя зайди в Excavated Site и досмотри сцену у Precursor Forge. Затем поговори с [[The Hooded One]].', label: 'Benedictus' },
     ],
-    tip: 'В Kingsmarch заверши диалог с The Hooded One и поговори с Rhodri, чтобы отправиться в Ngakanu.',
+    tip: 'В Kingsmarch заверши диалог с [[The Hooded One]] и поговори с [[Rhodri]], чтобы отправиться в Ngakanu.',
   },
   ngakanu: {
     title: 'Сдай плавник и ищи пролом за первым домом',
-    caption: 'Сюжетный рейс ведёт сюда через Rhodri. В деревне пройди большое здание и ищи проход в ограде за ним.',
+    caption: 'Сюжетный рейс ведёт сюда через [[Rhodri]]. В деревне пройди большое здание и ищи проход в ограде за ним.',
     original: sourceUrl(maps, '16. Ngakanu'),
     sources: [
       source('Проход в ограде и стена деревни — Odealo', maps, 'an opening in the fence just beyond it'),
@@ -359,9 +359,9 @@ export const actFourNavigation = {
     tiles: [[60, 87, 48, 35], [147, 87, 14, 39], [147, 44, 14, 27], [196, 75, 31, 22], [243, 59, 26, 22]],
     routes: [{ tone: 'gold', width: 4, points: [[29, 115], [81, 104], [122, 102], [144, 79], [166, 79], [206, 52], [244, 42], [272, 43]] }],
     markers: [
-      { at: [30, 114], tone: 'green', cue: 'Kaimana и Shark Fin', target: 'Если плавник уже у тебя, сдай его Kaimana и используй выбранный урок.', label: 'Kaimana' },
+      { at: [30, 114], tone: 'green', cue: '[[Kaimana]] и Shark Fin', target: 'Если плавник уже у тебя, сдай его [[Kaimana]] и используй выбранный урок.', label: 'Kaimana' },
       { at: [151, 79], tone: 'blue', cue: 'Пролом за первым большим домом', target: 'После него держись внешней стены. Хижины в центре можно пропустить.', label: 'Пролом' },
-      { at: [289, 43], tone: 'gold', cue: 'Вход в Heart of the Tribe', target: 'Ищи по внешнему краю деревни. Если пропустил Kaimana, после Tavakai она будет у причала Kingsmarch.', step: 'heart-tribe', label: 'Выход' },
+      { at: [289, 43], tone: 'gold', cue: 'Вход в Heart of the Tribe', target: 'Ищи по внешнему краю деревни. Если пропустил [[Kaimana]], после Tavakai она будет у причала Kingsmarch.', step: 'heart-tribe', label: 'Выход' },
     ],
     tip: 'Kaom’s Lesson усиливает броню, уклонение и энергетический щит на 30%. Rakiata’s Lesson даёт другие эффекты для брони против стихий, Deflection и перезарядки щита.',
   },
@@ -383,7 +383,7 @@ export const actFourNavigation = {
     markers: [
       { at: [38, 106], tone: 'blue', cue: 'Главный проход от входа', target: 'Загляни в Meeting House, если нужно обновить фласки или экипировку перед боссом.', label: 'Вход' },
       { at: [195, 66], tone: 'red', cue: 'Tavakai, the Chieftain', target: 'Не стой в эффекте тяжёлых атак. После первой фазы следуй за Tavakai, the Fallen к следующей арене.', label: 'Tavakai' },
-      { at: [279, 61], tone: 'gold', cue: 'Tavakai, the Consumed', target: 'Дождись сцены с The Hooded One, поговори с Tavakai и заверши диалог с The Hooded One в Kingsmarch.', label: 'Финал' },
+      { at: [279, 61], tone: 'gold', cue: 'Tavakai, the Consumed', target: 'Дождись сцены с [[The Hooded One]], поговори с [[Tavakai]] и заверши диалог с [[The Hooded One]] в Kingsmarch.', label: 'Финал' },
     ],
   },
 };

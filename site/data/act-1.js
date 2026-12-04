@@ -13,7 +13,7 @@ export const actOne = {
       task: 'Двигайся вдоль реки к арене. По пути возьми стартовое оружие и открой сундук с камнем умения.',
       objectives: [{ kind: 'boss', name: 'The Bloated Miller', note: 'Победи, чтобы пройти в лагерь.' }],
     },
-    { id: 'clearfell-encampment', name: 'Clearfell Encampment', task: 'Поговори с Renly и Una, затем выйди в Clearfell.', kind: 'town', tip: 'damage', navigation: 'clearfell-encampment' },
+    { id: 'clearfell-encampment', name: 'Clearfell Encampment', task: 'Поговори с [[Renly]] и [[Una]], затем выйди в Clearfell.', kind: 'town', tip: 'damage', navigation: 'clearfell-encampment' },
     {
       id: 'clearfell', name: 'Clearfell', areaLevel: 2, navigation: 'clearfell',
       task: 'Сюжетный выход ведёт в The Grelwood.',
@@ -27,29 +27,29 @@ export const actOne = {
       task: 'После боя вернись в Clearfell, чтобы продолжить маршрут.',
       objectives: [{
         kind: 'boss', name: 'The Devourer', optional: true,
-        result: 'Камень умения 2-го уровня · камень поддержки у Renly',
+        result: 'Камень умения 2-го уровня · камень поддержки у [[Renly]]',
       }],
     },
-    { id: 'grelwood', name: 'The Grelwood', task: 'Найди Tree of Souls, призови Una и поговори с ней. Отыщи вход в The Red Vale.', areaLevel: 4, navigation: 'grelwood' },
+    { id: 'grelwood', name: 'The Grelwood', task: 'Найди Tree of Souls, призови [[Una]] и поговори с ней. Отыщи вход в The Red Vale.', areaLevel: 4, navigation: 'grelwood' },
     {
       id: 'red-vale', name: 'The Red Vale', areaLevel: 5, navigation: 'red-vale',
       task: 'Активируй Obelisks of Rust.',
       objectives: [
         { kind: 'boss', name: 'The Rust King', note: 'Появляется у последнего обелиска.' },
-        { kind: 'item', name: 'Runed Girdles', note: 'Собери у обелисков и отнеси Renly.' },
+        { kind: 'item', name: 'Runed Girdles', note: 'Собери у обелисков и отнеси [[Renly]] в Clearfell Encampment.' },
       ],
     },
     {
-      id: 'grelwood-seals', name: 'The Grelwood', areaLevel: 4, navigation: 'grelwood-seals',
-      objectives: [{ kind: 'item', name: 'Runed Spikes', note: 'Возьми у Renly и активируй Runic Seals у Tree of Souls.' }],
-      detail: 'После печатей поговори с Una в лагере и отправляйся в The Grim Tangle.',
+      id: 'grelwood-seals', name: 'The Grelwood', routeLabel: 'Clearfell Encampment → The Grelwood', areaLevel: 4, navigation: 'grelwood-seals',
+      objectives: [{ kind: 'item', name: 'Runed Spikes', note: 'Возьми у [[Renly]] в Clearfell Encampment. Затем активируй Runic Seals у Tree of Souls.' }],
+      detail: 'После печатей поговори с [[Una]] в лагере и отправляйся в The Grim Tangle.',
     },
     {
       id: 'grim-tangle', name: 'The Grim Tangle', areaLevel: 6, navigation: 'grim-tangle',
-      task: 'Призови Una у корней и пройди через открывшийся проход.',
+      task: 'Призови [[Una]] у корней и пройди через открывшийся проход.',
       objectives: [{ kind: 'boss', name: 'The Rotten Druid', result: 'Камень поддержки', optional: true }],
     },
-    { id: 'cemetery', name: 'Cemetery of the Eternals', task: 'Поговори с Lachlann и найди входы в две гробницы.', group: 'Ветви кладбища', areaLevel: 7, navigation: 'cemetery' },
+    { id: 'cemetery', name: 'Cemetery of the Eternals', task: 'Поговори с [[Lachlann]] и найди входы в две гробницы.', group: 'Ветви кладбища', areaLevel: 7, navigation: 'cemetery' },
     {
       id: 'tomb-consort', name: 'Tomb of the Consort', group: 'Ветви кладбища', areaLevel: 8, navigation: 'tomb-consort',
       objectives: [{
@@ -80,14 +80,14 @@ export const actOne = {
     },
     {
       id: 'ogham-farmlands', name: 'Ogham Farmlands', areaLevel: 12, navigation: 'ogham-farmlands',
-      task: 'По пути найди хижину Una.',
-      objectives: [{ kind: 'item', reward: 'una-passives', note: 'Забери из хижины и отнеси Una в лагере.' }],
+      task: 'По пути найди хижину [[Una]].',
+      objectives: [{ kind: 'item', reward: 'una-passives', note: 'Забери из хижины и отнеси [[Una]] в лагере.' }],
     },
     {
       id: 'ogham-village', name: 'Ogham Village', areaLevel: 13, tip: 'damage', navigation: 'ogham-village',
       objectives: [
-        { kind: 'item', reward: 'salvage-bench', note: 'Найди по пути и отнеси Renly.' },
-        { kind: 'boss', name: 'The Executioner', note: 'Освободи Leitis после боя.' },
+        { kind: 'item', reward: 'salvage-bench', note: 'Найди по пути и отнеси [[Renly]].' },
+        { kind: 'boss', name: 'The Executioner', note: 'Освободи [[Leitis]] после боя.' },
       ],
     },
     { id: 'manor-ramparts', name: 'The Manor Ramparts', task: 'Найди вход в Ogham Manor.', areaLevel: 14, navigation: 'manor-ramparts' },
@@ -95,7 +95,7 @@ export const actOne = {
       id: 'ogham-manor', name: 'Ogham Manor', areaLevel: 15, tip: 'defense', navigation: 'ogham-manor',
       objectives: [
         { kind: 'boss', name: 'Candlemass, the Living Rite', reward: 'candlemass-life', note: 'Используй выпавшую награду.' },
-        { kind: 'boss', name: 'Count Geonor', note: 'После победы поговори с The Hooded One в городе, чтобы продолжить сюжет.' },
+        { kind: 'boss', name: 'Count Geonor', note: 'После победы поговори с [[The Hooded One]] в городе, чтобы продолжить сюжет.' },
       ],
     },
   ],

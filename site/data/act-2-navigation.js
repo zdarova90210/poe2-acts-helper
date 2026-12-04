@@ -24,7 +24,7 @@ export const actTwoNavigation = {
     markers: [
       { at: [41, 124], tone: 'blue', cue: 'Старт и путевая точка', target: 'Начни поиск с этой стороны каньона.', label: 'Старт' },
       { at: [153, 96], tone: 'gold', cue: 'Копья на песке', target: 'Держи направление копий. Вход на арену встречается за узким изгибом каньона.', label: 'Копья' },
-      { at: [273, 59], tone: 'red', cue: 'Raider’s Cliff', target: 'Победи Rathbreaker, затем вернись к Zarka.', label: 'Rathbreaker' },
+      { at: [273, 59], tone: 'red', cue: 'Raider’s Cliff', target: 'Победи Rathbreaker, затем вернись к [[Zarka]].', label: 'Rathbreaker' },
     ],
     tip: 'Если по пути встретишь разграбленный лагерь, забери камень поддержки. Положение лагеря может меняться.',
   },
@@ -38,8 +38,8 @@ export const actTwoNavigation = {
     tiles: [[23, 56, 69, 45], [122, 56, 69, 45], [222, 56, 73, 45]],
     routes: [{ tone: 'gold', points: [[58, 78], [156, 78], [240, 78]] }],
     markers: [
-      { at: [58, 78], tone: 'blue', cue: 'The Hooded One', target: 'Поговори с ним в караване.', label: 'The Hooded One' },
-      { at: [156, 78], tone: 'green', cue: 'Sekhema Asala', target: 'Продвинь сюжетный диалог.', label: 'Asala' },
+      { at: [58, 78], tone: 'blue', cue: '[[The Hooded One]]', target: 'Поговори с ним в караване.', label: 'The Hooded One' },
+      { at: [156, 78], tone: 'green', cue: '[[Sekhema Asala]]', target: 'Продвинь сюжетный диалог.', label: 'Asala' },
       { at: [257, 78], tone: 'gold', cue: 'Desert Map', target: 'Выбери Mawdun Quarry, чтобы караван туда отправился.', label: 'Desert Map' },
     ],
   },
@@ -86,12 +86,12 @@ export const actTwoNavigation = {
     markers: [
       { at: [39, 127], tone: 'blue', cue: 'Лифт', target: 'Спустись и отыщи рельсы.', label: 'Лифт' },
       { at: [202, 61], tone: 'green', cue: 'Круглая площадка с обломками вагонеток', target: 'Ищи рядом контрольную точку и вход в Munitions Bunker.', label: 'Обломки' },
-      { at: [274, 55], tone: 'red', cue: 'Rudja, the Dread Engineer', target: 'Победи её и освободи Risu из клетки. Затем возвращайся в караван.', label: 'Rudja' },
+      { at: [274, 55], tone: 'red', cue: 'Rudja, the Dread Engineer', target: 'Победи её и освободи [[Risu]] из клетки. Затем возвращайся в караван.', label: 'Rudja' },
     ],
   },
   'caravan-after-risu': {
     title: 'После шахты открой Traitor’s Passage',
-    caption: 'Вернись в караван, поговори с Risu и Asala и сразу выбери Traitor’s Passage на карте.',
+    caption: 'Вернись в караван, поговори с [[Risu]] и [[Asala]] и сразу выбери Traitor’s Passage на карте.',
     sources: [
       source('Прямой путь после освобождения Risu — Odealo', maps, 'There is no need to visit the Halani Gates separately'),
       source('Возвращение после шахты — GuyThatDies', walkthrough, 'Talk to Risu, then set off'),
@@ -100,9 +100,9 @@ export const actTwoNavigation = {
     tiles: [[19, 50, 54, 59], [105, 50, 54, 59], [187, 50, 54, 59], [263, 50, 48, 59]],
     routes: [{ tone: 'gold', points: [[45, 80], [133, 80], [215, 80], [274, 80]] }],
     markers: [
-      { at: [45, 80], tone: 'blue', cue: 'Караван', target: 'Возвращайся порталом после освобождения Risu.', label: 'Возврат' },
-      { at: [133, 80], tone: 'green', cue: 'Risu', target: 'Поговори с ней в караване.', label: 'Risu' },
-      { at: [215, 80], tone: 'green', cue: 'Sekhema Asala', target: 'Поговори у головной повозки, если направление ещё закрыто.', label: 'Asala' },
+      { at: [45, 80], tone: 'blue', cue: 'Караван', target: 'Возвращайся порталом после освобождения [[Risu]].', label: 'Возврат' },
+      { at: [133, 80], tone: 'green', cue: '[[Risu]]', target: 'Поговори с ней в караване.', label: 'Risu' },
+      { at: [215, 80], tone: 'green', cue: '[[Sekhema Asala]]', target: 'Поговори у головной повозки, если направление ещё закрыто.', label: 'Asala' },
       { at: [288, 80], tone: 'gold', cue: 'Desert Map', target: 'Выбери Traitor’s Passage.', label: 'Карта' },
     ],
   },
@@ -129,8 +129,8 @@ export const actTwoNavigation = {
     tip: 'Если откладываешь Balbala, позже можно взять Djinn Barya с Watchful Twins в Deshar.',
   },
   'halani-pursuit': {
-    title: 'Двое ворот с Asala, затем Jamanra',
-    caption: 'Держись цепочки мостов. Призывай Asala у закрытых ворот и проходи, когда она откроет путь.',
+    title: 'Двое ворот с [[Asala]], затем Jamanra',
+    caption: 'Держись цепочки мостов. Призывай [[Asala]] у закрытых ворот и проходи, когда она откроет путь.',
     original: sourceUrl(maps, '5. The Halani Gates'),
     sources: [
       source('Ворота и выход к буре — GuyThatDies', walkthrough, 'The third gate is broken'),
@@ -140,10 +140,10 @@ export const actTwoNavigation = {
     tiles: [[25, 46, 42, 64], [91, 59, 37, 64], [158, 41, 45, 67], [227, 39, 53, 67]],
     routes: [{ tone: 'gold', width: 4, points: [[22, 94], [50, 81], [108, 94], [181, 74], [252, 72], [282, 99], [298, 123]] }],
     markers: [
-      { at: [50, 81], tone: 'blue', cue: 'Первые двое ворот', target: 'Призывай Asala по приглашению и дождись, пока она откроет путь.', label: 'Asala' },
+      { at: [50, 81], tone: 'blue', cue: 'Первые двое ворот', target: 'Призывай [[Asala]] по приглашению и дождись, пока она откроет путь.', label: 'Asala' },
       { at: [181, 74], tone: 'gold', cue: 'Третьи ворота', target: 'Ворота сломаны. Иди прямо на арену.', label: 'Сломаны' },
       { at: [252, 72], tone: 'red', cue: 'Jamanra, the Risen King', target: 'После его отступления спустись и дойди до песчаной бури.', label: 'Jamanra' },
-      { at: [298, 123], tone: 'green', cue: 'Буря перекрыла путь', target: 'Возвращайся к Zarka и Asala. На Desert Map откроются три сюжетные ветви.', label: 'Буря' },
+      { at: [298, 123], tone: 'green', cue: 'Буря перекрыла путь', target: 'Возвращайся к [[Zarka]] и [[Asala]]. На Desert Map откроются три сюжетные ветви.', label: 'Буря' },
     ],
   },
   'mastodon-badlands': {
@@ -184,7 +184,7 @@ export const actTwoNavigation = {
     markers: [
       { at: [74, 91], tone: 'blue', cue: 'Костяная арка', target: 'Возьми её направление за ориентир, когда огибаешь яму.', label: 'Арка' },
       { at: [152, 82], tone: 'green', cue: 'Гиены по пути', target: 'Убивай встреченных, пока не выпадет Sun Clan Relic для Ancient Vows.', label: 'Костяная яма' },
-      { at: [279, 58], tone: 'red', cue: 'Blackrib Pit у дальнего края', target: 'По возможности сосредоточь урон на Iktab первым. После победы над обоими забери Mastodon Tusks и сдай Zarka.', label: 'Blackrib Pit' },
+      { at: [279, 58], tone: 'red', cue: 'Blackrib Pit у дальнего края', target: 'По возможности сосредоточь урон на Iktab первым. После победы над обоими забери Mastodon Tusks и сдай [[Zarka]].', label: 'Blackrib Pit' },
     ],
     tip: 'Если арены прямо по оси не видно, пройдись вдоль дальней стены. Вход может быть сдвинут.',
   },
@@ -257,7 +257,7 @@ export const actTwoNavigation = {
     markers: [
       { at: [153, 59], tone: 'blue', cue: 'Мосты между частями', target: 'Если отстаёшь по уровню, зачисти плотные группы синих монстров на мостах.', label: 'Мосты' },
       { at: [269, 49], tone: 'red', cue: 'Зал с контуром короны', target: 'Через него ищи Heart of Keth и арену Azarian, the Forsaken Son.', label: 'Azarian' },
-      { at: [299, 15], tone: 'green', cue: 'После Azarian', target: 'Поговори с Halani, примени Everburning Cinders и забери Essence of Water. Сдай Zarka.' },
+      { at: [299, 15], tone: 'green', cue: 'После Azarian', target: 'Поговори с [[Halani]], примени Everburning Cinders и забери Essence of Water. Сдай [[Zarka]].' },
     ],
     tip: 'Если найдёшь Elemental Offering, Topaz Ring полезен против молнии Jamanra, а Ruby Ring — если тяжело даётся огонь Azarian.',
   },
@@ -310,7 +310,7 @@ export const actTwoNavigation = {
       { at: [271, 51], tone: 'red', cue: 'Dais of Reckoning', target: 'Проверь оба дальних угла, если арены не видно. Победи Zalmarath, the Colossus.', label: 'Арена?' },
       { at: [271, 121], tone: 'blue', cue: 'Другой вариант', target: 'Если первый угол пустой, ищи у той же дальней стены с другой стороны.', label: 'Арена?' },
     ],
-    tip: 'После победы забери The Flame Ruby и отнеси его Zarka.',
+    tip: 'После победы забери The Flame Ruby и отнеси его [[Zarka]].',
   },
   'horn-vastiri': {
     title: 'Три предмета для рога',
@@ -332,7 +332,7 @@ export const actTwoNavigation = {
       { at: [48, 33], tone: 'gold', cue: 'Mastodon Badlands', target: 'В The Bone Pits возьми Mastodon Tusks.', step: 'mastodon-badlands', label: 'Бивни' },
       { at: [48, 81], tone: 'blue', cue: 'Keth', target: 'Из Buried Shrines принеси Essence of Water.', step: 'keth', label: 'Эссенция' },
       { at: [48, 130], tone: 'green', cue: 'Valley of the Titans', target: 'Из The Titan Grotto принеси The Flame Ruby.', step: 'valley-titans', label: 'Рубин' },
-      { at: [276, 80], tone: 'gold', cue: 'После сдачи Zarka', target: 'Возьми рог, выбери The Halani Gates и используй его у головной повозки. Затем поговори с Asala и выбери Deshar.', label: 'Рог' },
+      { at: [276, 80], tone: 'gold', cue: 'После сдачи [[Zarka]]', target: 'Возьми рог, выбери The Halani Gates и используй его у головной повозки. Затем поговори с [[Asala]] и выбери Deshar.', label: 'Рог' },
     ],
     labels: [{ at: [163, 65], text: 'Zarka', tone: 'gold' }],
   },
@@ -354,7 +354,7 @@ export const actTwoNavigation = {
     markers: [
       { at: [32, 121], tone: 'blue', cue: 'Песчаная часть', target: 'Продолжай к высоким строениям. Здесь можно подобрать Artificer’s Orb у The Unremembered, если встретишь.', label: 'Песок' },
       { at: [97, 68], tone: 'green', cue: 'Зелёные пятна в начале руин', target: 'Если нужен ключ к испытанию, проверь Watchful Twins и забери Djinn Barya.', label: 'Watchful Twins' },
-      { at: [184, 112], tone: 'gold', cue: 'Fallen Dekhara у основания башни', target: 'Возьми Final Letter, сдай Shambrin при следующем визите и используй книгу очков.', label: 'Письмо?' },
+      { at: [184, 112], tone: 'gold', cue: 'Fallen Dekhara у основания башни', target: 'Возьми Final Letter, сдай [[Shambrin]] при следующем визите и используй книгу очков.', label: 'Письмо?' },
       { at: [287, 48], tone: 'gold', cue: 'Мощёная дорога и огни у входа', target: 'Ведут к Path of Mourning у дальнего края.', label: 'Выход' },
     ],
   },
@@ -396,7 +396,7 @@ export const actTwoNavigation = {
     markers: [
       { at: [44, 122], tone: 'blue', cue: 'От входа по мостам', target: 'Если на развилке видишь контрольную точку, проверь эту сторону.', label: 'Вход' },
       { at: [161, 58], tone: 'green', cue: 'Sisters of Garukhan', target: 'Активируй памятник ради +10% сопротивления молнии. После активации статуи оживут.', label: 'Sisters?' },
-      { at: [280, 49], tone: 'red', cue: 'Арена Tor Gul, the Defiler', target: 'После победы вернись к Asala в караван и открой The Dreadnought.', label: 'Tor Gul' },
+      { at: [280, 49], tone: 'red', cue: 'Арена Tor Gul, the Defiler', target: 'После победы вернись к [[Asala]] в караван и открой The Dreadnought.', label: 'Tor Gul' },
     ],
     tip: 'Если бой со статуями тормозит проход, активируй ближайшую контрольную точку и вернись к памятнику после Tor Gul.',
   },
@@ -419,7 +419,7 @@ export const actTwoNavigation = {
       { at: [200, 80], tone: 'red', cue: 'Rattlecage, the Earthbreaker', target: 'Избегай извержений и тяжёлых ударов, чтобы сохранить Honour.', label: 'Rattlecage' },
       { at: [286, 80], tone: 'green', cue: 'Алтарь после босса', target: 'Взаимодействуй с ним, чтобы выбрать восхождение и получить первые два очка.', label: 'Восхождение' },
     ],
-    tip: 'Если испытание не открыто на Desert Map, вернись за Balbala’s Barya и поговори с Zarka.',
+    tip: 'Если испытание не открыто на Desert Map, вернись за Balbala’s Barya и поговори с [[Zarka]].',
   },
   dreadnought: {
     title: 'Мосты между платформами ведут к головному вагону',
@@ -441,6 +441,6 @@ export const actTwoNavigation = {
       { at: [202, 85], tone: 'green', cue: 'Узкие мосты', target: 'Если группы блокируют путь или нужен опыт, зачисти площадку перед следующим мостом.', label: 'Мосты' },
       { at: [287, 64], tone: 'red', cue: 'Головной вагон', target: 'Здесь финальный Jamanra, the Abomination. Подготовь сопротивление молнии.', label: 'Jamanra' },
     ],
-    tip: 'После разговора с Asala на арене вернись в караван. Ищи The Hooded One в святилище через выход вверху слева. Затем выбери у Asala переход в Sandswept Marsh.',
+    tip: 'После разговора с [[Asala]] на арене вернись в караван. Ищи [[The Hooded One]] в святилище через выход вверху слева. Затем выбери у [[Asala]] переход в Sandswept Marsh.',
   },
 };

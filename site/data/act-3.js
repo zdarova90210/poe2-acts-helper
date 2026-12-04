@@ -17,18 +17,18 @@ export const actThree = {
       task: 'Найди вход в Ziggurat Encampment.',
       objectives: [{ kind: 'item', name: 'Lesser Jeweller’s Orb', optional: true, note: 'Забери в Orok Campfire, если нужен слот поддержки.' }],
     },
-    { id: 'ziggurat-encampment', name: 'Ziggurat Encampment', task: 'Поговори с Alva, Oswald и The Hooded One. Продолжай в Jungle Ruins.', kind: 'town', tip: 'damage', navigation: 'ziggurat-encampment' },
+    { id: 'ziggurat-encampment', name: 'Ziggurat Encampment', task: 'Поговори с [[Alva]], [[Oswald]] и [[The Hooded One]]. Продолжай в Jungle Ruins.', kind: 'town', tip: 'damage', navigation: 'ziggurat-encampment' },
     {
       id: 'jungle-ruins', name: 'Jungle Ruins', areaLevel: 34, navigation: 'jungle-ruins',
       task: 'Найди вход в The Venom Crypts.',
       objectives: [{ kind: 'boss', reward: 'silverfist-passives', note: 'Используй выпавшую книгу.' }],
-      detail: 'Активируй путевую точку. Если по пути встретишь Stone Altar, поговори с Alva и запомни место.',
+      detail: 'Активируй путевую точку. Если по пути встретишь Stone Altar, поговори с [[Alva]] и запомни место.',
     },
     {
       id: 'venom-crypts', name: 'The Venom Crypts', kind: 'reward', areaLevel: 35, navigation: 'venom-crypts',
       objectives: [{
         kind: 'item', name: 'Corpse-snake Venom', reward: 'venom-draught',
-        note: 'Найди у тела в Den of the Serpent Priestess. Сдай Servi в городе и выпей выбранный Venom Draught.',
+        note: 'Найди у тела в Den of the Serpent Priestess. Сдай [[Servi]] в городе и выпей выбранный Venom Draught.',
       }],
       detail: 'Из склепа продолжай через Jungle Ruins в Infested Barrens.',
     },
@@ -49,7 +49,7 @@ export const actThree = {
     {
       id: 'machinarium', name: 'Jiquani’s Machinarium', areaLevel: 37, navigation: 'machinarium',
       objectives: [
-        { kind: 'item', name: 'Small Soul Core', note: 'Первое ядро используй у Alva. За дверью найди ещё два для комнаты босса и выхода в Sanctum.' },
+        { kind: 'item', name: 'Small Soul Core', note: 'Первое ядро используй у [[Alva]]. За дверью найди ещё два для комнаты босса и выхода в Sanctum.' },
         { kind: 'boss', name: 'Blackjaw, the Remnant', reward: 'blackjaw-fire', note: 'Используй The Flame Core.' },
       ],
     },
@@ -70,18 +70,18 @@ export const actThree = {
       objectives: [{ kind: 'boss', reward: 'ignagduk-spirit', note: 'Используй Gemrot Skull.' }],
       detail: 'Если каналы ещё не осушены, вернись в The Matlan Waterways. Затем продолжай через Ziggurat Encampment.',
     },
-    { id: 'drowned-city', name: 'The Drowned City', task: 'Спустись к Alva в Ziggurat Encampment. В затопленном городе найди путь к Apex of Filth.', detail: 'The Molten Vault можно посетить по дороге или отложить.', areaLevel: 40, navigation: 'drowned-city' },
+    { id: 'drowned-city', name: 'The Drowned City', task: 'Спустись к [[Alva]] в Ziggurat Encampment. В затопленном городе найди путь к Apex of Filth.', detail: 'The Molten Vault можно посетить по дороге или отложить.', areaLevel: 40, navigation: 'drowned-city' },
     {
       id: 'molten-vault', name: 'The Molten Vault', kind: 'optional', areaLevel: 41, navigation: 'molten-vault',
-      objectives: [{ kind: 'boss', name: 'Mektul, the Forgemaster', reward: 'reforging-bench', note: 'Отнеси The Hammer of Kamasa Oswald.' }],
+      objectives: [{ kind: 'boss', name: 'Mektul, the Forgemaster', reward: 'reforging-bench', note: 'Отнеси The Hammer of Kamasa [[Oswald]].' }],
     },
     {
       id: 'apex-filth', name: 'Apex of Filth', areaLevel: 41, navigation: 'apex-filth',
-      objectives: [{ kind: 'boss', name: 'Queen of Filth', item: 'Temple Door Idol', note: 'Вернись с идолом к Alva у подножия зиккурата, чтобы открыть храм.' }],
+      objectives: [{ kind: 'boss', name: 'Queen of Filth', item: 'Temple Door Idol', note: 'Вернись с идолом к [[Alva]] у подножия зиккурата, чтобы открыть храм.' }],
     },
     {
       id: 'temple-kopec', name: 'Temple of Kopec', areaLevel: 42, navigation: 'temple-kopec',
-      objectives: [{ kind: 'boss', name: 'Ketzuli, High Priest of the Sun', note: 'После боя поговори с Alva, поднимись в лагерь и войди в Gateway.' }],
+      objectives: [{ kind: 'boss', name: 'Ketzuli, High Priest of the Sun', note: 'После боя поговори с [[Alva]], поднимись в лагерь и войди в Gateway.' }],
     },
     {
       id: 'utzaal', name: 'Utzaal', areaLevel: 43, navigation: 'utzaal',
@@ -97,7 +97,7 @@ export const actThree = {
     },
     {
       id: 'black-chambers', name: 'The Black Chambers', areaLevel: 45, navigation: 'black-chambers',
-      objectives: [{ kind: 'boss', name: 'Doryani, Royal Thaumaturge', note: 'В лагере закончи диалоги с Doryani и Alva, чтобы отправиться в Kingsmarch.' }],
+      objectives: [{ kind: 'boss', name: 'Doryani, Royal Thaumaturge', note: 'В лагере закончи диалоги с [[Doryani]] и [[Alva]], чтобы отправиться в Kingsmarch.' }],
     },
   ],
   rewards: [

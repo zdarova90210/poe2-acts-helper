@@ -12,16 +12,16 @@ export const actTwo = {
   steps: [
     {
       id: 'vastiri-outskirts', name: 'Vastiri Outskirts', areaLevel: 16, navigation: 'vastiri-outskirts',
-      objectives: [{ kind: 'boss', name: 'Rathbreaker', note: 'После победы поговори с Zarka.' }],
+      objectives: [{ kind: 'boss', name: 'Rathbreaker', note: 'После победы поговори с [[Zarka]].' }],
     },
-    { id: 'ardura-caravan', name: 'The Ardura Caravan', routeLabel: 'Караван → Mawdun Quarry', task: 'Поговори с The Hooded One и Sekhema Asala. Открой Desert Map и выбери Mawdun Quarry.', kind: 'town', tip: 'damage', navigation: 'ardura-caravan' },
+    { id: 'ardura-caravan', name: 'The Ardura Caravan', routeLabel: 'Караван → Mawdun Quarry', task: 'Поговори с [[The Hooded One]] и [[Sekhema Asala]]. Открой Desert Map и выбери Mawdun Quarry.', kind: 'town', tip: 'damage', navigation: 'ardura-caravan' },
     { id: 'mawdun-quarry', name: 'Mawdun Quarry', task: 'Найди вход в Mawdun Mine.', areaLevel: 17, navigation: 'mawdun-quarry' },
     {
       id: 'mawdun-mine', name: 'Mawdun Mine', areaLevel: 18, navigation: 'mawdun-mine',
-      objectives: [{ kind: 'boss', name: 'Rudja, the Dread Engineer', note: 'Освободи Risu и вернись в караван.' }],
+      objectives: [{ kind: 'boss', name: 'Rudja, the Dread Engineer', note: 'Освободи [[Risu]] и вернись в караван.' }],
     },
     // Keep the saved step ID and bookmark for the return after Risu.
-    { id: 'halani-first-visit', name: 'The Ardura Caravan', routeLabel: 'Караван → Traitor’s Passage', task: 'Поговори с Risu и Sekhema Asala, затем выбери Traitor’s Passage на Desert Map.', kind: 'town', navigation: 'caravan-after-risu' },
+    { id: 'halani-first-visit', name: 'The Ardura Caravan', routeLabel: 'Караван → Traitor’s Passage', task: 'Поговори с [[Risu]] и [[Sekhema Asala]], затем выбери Traitor’s Passage на Desert Map.', kind: 'town', navigation: 'caravan-after-risu' },
     {
       id: 'traitors-passage', name: 'Traitor’s Passage', areaLevel: 19, navigation: 'traitors-passage',
       task: 'Найди проход к The Halani Gates.',
@@ -29,15 +29,15 @@ export const actTwo = {
     },
     {
       id: 'halani-pursuit', name: 'The Halani Gates', areaLevel: 20, navigation: 'halani-pursuit',
-      task: 'Сопровождай Sekhema Asala у ворот.',
-      objectives: [{ kind: 'boss', name: 'Jamanra, the Risen King', note: 'После боя дойди до песчаной бури и вернись к Asala в караван за тремя сюжетными ветвями.' }],
+      task: 'Сопровождай [[Sekhema Asala]] у ворот.',
+      objectives: [{ kind: 'boss', name: 'Jamanra, the Risen King', note: 'После боя дойди до песчаной бури и вернись к [[Asala]] в караван за тремя сюжетными ветвями.' }],
     },
     { id: 'mastodon-badlands', name: 'Mastodon Badlands', task: 'Найди вход в The Bone Pits.', group: 'Три ветви для рога', baseAreaLevel: 21, navigation: 'mastodon-badlands' },
     {
       id: 'bone-pits', name: 'The Bone Pits', group: 'Три ветви для рога', baseAreaLevel: 22, navigation: 'bone-pits',
       objectives: [
         { kind: 'item', name: 'Sun Clan Relic', note: 'По пути убивай гиен ради реликвии для Ancient Vows.' },
-        { kind: 'boss', name: 'Iktab, the Deathlord и Ekbab, Ancient Steed', item: 'Mastodon Tusks', note: 'Отнеси бивни Zarka.' },
+        { kind: 'boss', name: 'Iktab, the Deathlord и Ekbab, Ancient Steed', item: 'Mastodon Tusks', note: 'Отнеси бивни [[Zarka]].' },
       ],
     },
     {
@@ -52,8 +52,8 @@ export const actTwo = {
       id: 'buried-shrines', name: 'Buried Shrines', group: 'Три ветви для рога', baseAreaLevel: 23, tip: 'experience', navigation: 'buried-shrines',
       objectives: [
         { kind: 'boss', name: 'Azarian, the Forsaken Son' },
-        { kind: 'item', name: 'Everburning Cinders', note: 'Используй на Halani после боя.' },
-        { kind: 'item', name: 'The Essence of Water', note: 'Забери после использования углей и отнеси Zarka.' },
+        { kind: 'item', name: 'Everburning Cinders', note: 'Используй на [[Halani]] после боя.' },
+        { kind: 'item', name: 'The Essence of Water', note: 'Забери после использования углей и отнеси [[Zarka]].' },
       ],
     },
     {
@@ -63,23 +63,23 @@ export const actTwo = {
     },
     {
       id: 'titan-grotto', name: 'The Titan Grotto', group: 'Три ветви для рога', baseAreaLevel: 22, navigation: 'titan-grotto',
-      objectives: [{ kind: 'boss', name: 'Zalmarath, the Colossus', item: 'The Flame Ruby', note: 'Отнеси рубин Zarka.' }],
+      objectives: [{ kind: 'boss', name: 'Zalmarath, the Colossus', item: 'The Flame Ruby', note: 'Отнеси рубин [[Zarka]].' }],
     },
     {
       id: 'horn-vastiri', name: 'The Ardura Caravan', routeLabel: 'Караван → Horn of the Vastiri', kind: 'town', navigation: 'horn-vastiri',
-      task: 'Сдай Zarka предметы трёх ветвей.',
+      task: 'Сдай [[Zarka]] предметы трёх ветвей.',
       objectives: [{ kind: 'item', name: 'Horn of the Vastiri', note: 'Вернись к The Halani Gates и используй рог у головной повозки.' }],
     },
     {
       id: 'deshar', name: 'Deshar', areaLevel: 28, navigation: 'deshar',
-      objectives: [{ kind: 'item', reward: 'deshar-passives', note: 'Забери у Fallen Dekhara. В караване сдай письмо Shambrin и используй книгу.' }],
+      objectives: [{ kind: 'item', reward: 'deshar-passives', note: 'Забери у Fallen Dekhara. В караване сдай письмо [[Shambrin]] и используй книгу.' }],
     },
     { id: 'path-mourning', name: 'Path of Mourning', task: 'Найди переход в The Spires of Deshar.', areaLevel: 29, navigation: 'path-mourning' },
     {
       id: 'spires-deshar', name: 'The Spires of Deshar', areaLevel: 30, tip: 'defense', navigation: 'spires-deshar',
       objectives: [
         { kind: 'interaction', reward: 'garukhan-lightning', note: 'Активируй памятник по пути.' },
-        { kind: 'boss', name: 'Tor Gul, the Defiler', note: 'После победы вернись к Sekhema Asala.' },
+        { kind: 'boss', name: 'Tor Gul, the Defiler', note: 'После победы вернись к [[Sekhema Asala]].' },
       ],
     },
     {
@@ -90,7 +90,7 @@ export const actTwo = {
       id: 'dreadnought', name: 'The Dreadnought', areaLevel: 31, navigation: 'dreadnought',
       task: 'Доберись до головного вагона.',
       objectives: [{ kind: 'boss', name: 'Jamanra, the Abomination' }],
-      detail: 'Поговори с Asala на арене. Затем найди The Hooded One у каравана и вернись к Asala для перехода к акту III.',
+      detail: 'Поговори с [[Asala]] на арене. Затем найди [[The Hooded One]] у каравана и вернись к [[Asala]] для перехода к акту III.',
     },
   ],
   rewards: [

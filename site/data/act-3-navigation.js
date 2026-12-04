@@ -45,9 +45,9 @@ export const actThreeNavigation = {
     ],
     markers: [
       { at: [50, 83], tone: 'blue', cue: 'Со стороны Sandswept Marsh', target: 'Активируй путевую точку в лагере.', label: 'Вход' },
-      { at: [151, 83], tone: 'green', cue: 'Первый визит', target: 'Поговори с Alva, Oswald и The Hooded One. Если фласка не справляется, проверь ассортимент Servi.', label: 'Лагерь' },
+      { at: [151, 83], tone: 'green', cue: 'Первый визит', target: 'Поговори с [[Alva]], [[Oswald]] и [[The Hooded One]]. Если фласка не справляется, проверь ассортимент [[Servi]].', label: 'Лагерь' },
       { at: [276, 45], tone: 'gold', cue: 'Jungle Ruins', target: 'По этому выходу продолжай сразу после диалогов.', step: 'jungle-ruins', label: 'Джунгли' },
-      { at: [276, 124], tone: 'blue', cue: 'Нижняя лестница', target: 'Спустись к Alva, когда закончишь с The Matlan Waterways.', step: 'drowned-city', label: 'Позже' },
+      { at: [276, 124], tone: 'blue', cue: 'Нижняя лестница', target: 'Спустись к [[Alva]], когда закончишь с The Matlan Waterways.', step: 'drowned-city', label: 'Позже' },
     ],
   },
   'jungle-ruins': {
@@ -68,7 +68,7 @@ export const actThreeNavigation = {
       { tone: 'green', dashed: true, points: [[152, 94], [194, 107], [227, 119], [253, 119]] },
     ],
     markers: [
-      { at: [36, 121], tone: 'blue', cue: 'Путевая точка и Stone Altar', target: 'Активируй путевую точку. Если найдёшь Stone Altar, поговори с Alva и запомни место для возврата.', label: 'Старт' },
+      { at: [36, 121], tone: 'blue', cue: 'Путевая точка и Stone Altar', target: 'Активируй путевую точку. Если найдёшь Stone Altar, поговори с [[Alva]] и запомни место для возврата.', label: 'Старт' },
       { at: [139, 85], tone: 'red', cue: 'Арена в глубине джунглей', target: 'Победи Mighty Silverfist и используй Book of Specialisation ради +2 очков.', label: 'Silverfist' },
       { at: [270, 45], tone: 'blue', cue: 'Змеи на земле', target: 'Проследи, куда они ползут. Этот след помогает найти вход в The Venom Crypts.', step: 'venom-crypts', label: 'Склеп?' },
       { at: [267, 119], tone: 'green', cue: 'Troubled Camp', target: 'Если найдёшь лагерь, спроси Gwendolyn Albright. Она может показать вход в Infested Barrens на миникарте.', step: 'infested-barrens', label: 'Лагерь?' },
@@ -92,10 +92,10 @@ export const actThreeNavigation = {
     markers: [
       { at: [40, 81], tone: 'blue', cue: 'Комната на входе', target: 'При нескольких выходах сначала проверь коридоры вдоль входной стены. При одном выходе иди вглубь.', label: 'Вход' },
       { at: [197, 83], tone: 'green', cue: 'Группы Orok', target: 'Проверь ближайшие комнаты, где встречаются эти противники.', label: 'Orok?' },
-      { at: [277, 51], tone: 'gold', cue: 'Den of the Serpent Priestess', target: 'Осмотри тело и возьми Corpse-snake Venom. Можно сдать Servi при следующем визите в город.', label: 'Яд' },
+      { at: [277, 51], tone: 'gold', cue: 'Den of the Serpent Priestess', target: 'Осмотри тело и возьми Corpse-snake Venom. Можно сдать [[Servi]] при следующем визите в город.', label: 'Яд' },
       { at: [286, 123], tone: 'blue', cue: 'Второй выход', target: 'Если встретишь его, он выводит в Jungle Ruins ближе к Infested Barrens.', label: 'Выход?' },
     ],
-    tip: 'Выбор у Servi окончательный. Stone даёт +25% к порогу оглушения, Veil — +30% к порогу стихийных состояний, Clarity — +25% к скорости регенерации маны.',
+    tip: 'Выбор у [[Servi]] окончательный. Stone даёт +25% к порогу оглушения, Veil — +30% к порогу стихийных состояний, Clarity — +25% к скорости регенерации маны.',
   },
   'infested-barrens': {
     title: 'Когда лес сменится гнёздами, держись края',
@@ -156,8 +156,8 @@ export const actThreeNavigation = {
     ],
   },
   machinarium: {
-    title: 'Одно ядро для Alva, ещё два для нужных дверей',
-    caption: 'За дверью у Alva возьми центральный коридор за ориентир. Если путь завален, обойди завал через соседние комнаты.',
+    title: 'Одно ядро для [[Alva]], ещё два для нужных дверей',
+    caption: 'За дверью у [[Alva]] возьми центральный коридор за ориентир. Если путь завален, обойди завал через соседние комнаты.',
     original: sourceUrl(maps, "6. Jiquani's Machinarium"),
     sources: [
       source('Два участка, завалы и комнаты с ядрами — Odealo', maps, 'central corridor as your primary navigation reference'),
@@ -170,7 +170,7 @@ export const actThreeNavigation = {
       { tone: 'green', dashed: true, points: [[229, 76], [234, 45], [267, 38]] },
     ],
     markers: [
-      { at: [43, 84], tone: 'blue', cue: 'Первое ядро и Alva', target: 'Возьми Small Soul Core в соседней комнате и вставь в Stone Altar у Alva.', label: 'Alva' },
+      { at: [43, 84], tone: 'blue', cue: 'Первое ядро и [[Alva]]', target: 'Возьми Small Soul Core в соседней комнате и вставь в Stone Altar у [[Alva]].', label: 'Alva' },
       { at: [179, 122], tone: 'gold', cue: 'Комнаты вдоль центрального коридора', target: 'Собери ещё два ядра. Одно для двери Blackjaw, второе для выхода в Sanctum.', label: 'Ядра?' },
       { at: [280, 38], tone: 'red', cue: 'Blackjaw, the Remnant', target: 'Проверь дальние углы секции. После победы используй The Flame Core ради +10% сопротивления огню.', label: 'Blackjaw?' },
       { at: [294, 76], tone: 'gold', cue: 'Дверь в Jiquani’s Sanctum', target: 'Сохрани для неё ядро. Двери к сокровищам можно пропустить.', step: 'sanctum', label: 'Sanctum' },
@@ -192,7 +192,7 @@ export const actThreeNavigation = {
       { tone: 'green', points: [[161, 94], [161, 67], [161, 57]] },
     ],
     markers: [
-      { at: [161, 129], tone: 'blue', cue: 'У входа поговори с Alva', target: 'От центральной части выбери любое крыло и держись квадратных меток на полу.', label: 'Alva' },
+      { at: [161, 129], tone: 'blue', cue: 'У входа поговори с [[Alva]]', target: 'От центральной части выбери любое крыло и держись квадратных меток на полу.', label: 'Alva' },
       { at: [54, 64], tone: 'gold', cue: 'Первый генератор', target: 'Активируй контрольную точку. Найди Medium Soul Core поблизости и вставь в генератор.', label: 'Крыло' },
       { at: [269, 64], tone: 'gold', cue: 'Генератор в другом крыле', target: 'Вернись через центр и повтори со вторым ядром. Ядра могут появляться в разных комнатах.', label: 'Крыло' },
       { at: [161, 50], tone: 'red', cue: 'Центральная камера', target: 'После двух генераторов взаимодействуй с ядром, победи Zicoatl и подними Large Soul Core.', label: 'Zicoatl' },
@@ -209,7 +209,7 @@ export const actThreeNavigation = {
     routes: [{ tone: 'gold', width: 4, points: [[45, 82], [98, 82], [153, 82], [211, 82], [260, 82]] }],
     markers: [
       { at: [45, 82], tone: 'blue', cue: 'Путевая точка Jungle Ruins', target: 'Воспользуйся ею после того, как подберёшь Large Soul Core.', label: 'Возврат' },
-      { at: [157, 82], tone: 'green', cue: 'Stone Altar у затопленного входа', target: 'Если уже говорил с Alva здесь, вернись прямо к этой площадке. Вставь Large Soul Core.', label: 'Stone Altar' },
+      { at: [157, 82], tone: 'green', cue: 'Stone Altar у затопленного входа', target: 'Если уже говорил с [[Alva]] здесь, вернись прямо к этой площадке. Вставь Large Soul Core.', label: 'Stone Altar' },
       { at: [273, 82], tone: 'gold', cue: 'The Matlan Waterways', target: 'Вход появится рядом после активации алтаря.', step: 'matlan-waterways', label: 'Каналы' },
     ],
   },
@@ -231,7 +231,7 @@ export const actThreeNavigation = {
       { at: [33, 124], tone: 'blue', cue: 'Цепочка каналов', target: 'Ориентируйся по последнему открытому проходу, даже если маршрут заворачивает назад.', label: 'Вход' },
       { at: [115, 106], tone: 'gold', cue: 'Нажимная плита перед водой', target: 'Наступи на неё. Как только вода уйдёт, продолжай к следующему каналу.', label: 'Плита' },
       { at: [93, 40], tone: 'green', cue: 'Ответвление в The Azak Bog', target: 'Если нашёл по пути, запомни ближайшую контрольную точку. Ведьма даёт +30 Spirit.', step: 'azak-bog', label: '+30 Spirit' },
-      { at: [290, 56], tone: 'gold', cue: 'Дальний конец каналов', target: 'Заверши осушение. После болота вернись в лагерь и спустись к Alva.', step: 'drowned-city', label: 'К Alva' },
+      { at: [290, 56], tone: 'gold', cue: 'Дальний конец каналов', target: 'Заверши осушение. После болота вернись в лагерь и спустись к [[Alva]].', step: 'drowned-city', label: 'К Alva' },
     ],
   },
   'azak-bog': {
@@ -275,7 +275,7 @@ export const actThreeNavigation = {
       { tone: 'green', dashed: true, points: [[83, 87], [99, 111], [118, 127]] },
     ],
     markers: [
-      { at: [41, 111], tone: 'blue', cue: 'Alva у подножия зиккурата', target: 'После осушения спустись к ней из лагеря и войди в город. Здесь держись мостовой.', label: 'Вход' },
+      { at: [41, 111], tone: 'blue', cue: '[[Alva]] у подножия зиккурата', target: 'После осушения спустись к ней из лагеря и войди в город. Здесь держись мостовой.', label: 'Вход' },
       { at: [164, 85], tone: 'red', cue: 'Мост и засада Drowned Crawlers', target: 'За узким проходом начинается вторая часть. Не задерживайся в движущихся бирюзовых сферах.', label: 'Засада' },
       { at: [122, 131], tone: 'green', cue: 'The Molten Vault', target: 'Если нужен Reforging Bench, проверь край первой части и внешнюю сторону второй. На схеме показан один вариант.', step: 'molten-vault', label: 'Кузница?' },
       { at: [293, 30], tone: 'gold', cue: 'Дальний край второй части', target: 'Ищи Apex of Filth с одного из краёв. Если первая сторона замкнулась, проверь вторую по пунктиру.', step: 'apex-filth', label: 'Выход?' },
@@ -300,7 +300,7 @@ export const actThreeNavigation = {
       { at: [241, 66], tone: 'gold', cue: 'Sluice Gate Lever', target: 'Открой шлюз, затем спустись на лифте к Mektul.', label: 'Шлюз' },
       { at: [294, 57], tone: 'red', cue: 'Mektul, the Forgemaster', target: 'Расплав постепенно заполняет арену. Забери The Hammer of Kamasa после боя.', label: 'Mektul' },
     ],
-    tip: 'Сдай молот Oswald для Reforging Bench. Если бой затягивается, вернись с большим уроном и продолжай сюжет через Apex of Filth.',
+    tip: 'Сдай молот [[Oswald]] для Reforging Bench. Если бой затягивается, вернись с большим уроном и продолжай сюжет через Apex of Filth.',
   },
   'apex-filth': {
     title: 'От книги через арку к двум дальним углам',
@@ -321,7 +321,7 @@ export const actThreeNavigation = {
       { at: [58, 118], tone: 'blue', cue: 'Площадка с книгой', target: 'Продолжай в том же направлении через арку.', label: 'Книга' },
       { at: [122, 109], tone: 'green', cue: 'Контрольная точка за аркой', target: 'Возьми боковой проход в большой двор и держись его дальнего края.', label: 'Арка' },
       { at: [217, 36], tone: 'red', cue: 'Первый дальний угол', target: 'Ищи арену The Queen of Filth. Если пусто, иди вдоль стены к другому углу.', label: 'Арена?' },
-      { at: [289, 54], tone: 'red', cue: 'Другой дальний угол', target: 'После победы забери Temple Door Idol. Вернись к Alva у подножия зиккурата и открой храм.', step: 'temple-kopec', label: 'Арена?' },
+      { at: [289, 54], tone: 'red', cue: 'Другой дальний угол', target: 'После победы забери Temple Door Idol. Вернись к [[Alva]] у подножия зиккурата и открой храм.', step: 'temple-kopec', label: 'Арена?' },
     ],
   },
   'temple-kopec': {
@@ -342,7 +342,7 @@ export const actThreeNavigation = {
     markers: [
       { at: [82, 42], tone: 'blue', cue: 'Первый этаж', target: 'Начни с доступного угла ближе к контрольной точке. Обойди остальные по краю вместо повторных пересечений центра.', label: '1-й этаж' },
       { at: [208, 81], tone: 'gold', cue: 'Разлом на втором этаже', target: 'Если встретишь, ищи лестницу по ту сторону. Без подходящего прыжка обойди разлом через внутренние проходы.', label: 'Разлом?' },
-      { at: [293, 120], tone: 'red', cue: 'Ketzuli, High Priest of the Sun', target: 'После победы поговори с Alva. Вернись в лагерь и пройди через Gateway в прошлое.', step: 'utzaal', label: 'Ketzuli' },
+      { at: [293, 120], tone: 'red', cue: 'Ketzuli, High Priest of the Sun', target: 'После победы поговори с [[Alva]]. Вернись в лагерь и пройди через Gateway в прошлое.', step: 'utzaal', label: 'Ketzuli' },
     ],
     tip: 'Двигайся от тени к тени и не задерживайся на солнце в храме.',
   },
@@ -408,6 +408,6 @@ export const actThreeNavigation = {
       { at: [169, 76], tone: 'gold', cue: 'Второй мост', target: 'За ним проверяй центр. Некоторые переходы становятся видны, когда подходишь ближе.', label: 'Мост 2' },
       { at: [281, 72], tone: 'red', cue: 'Doryani, Royal Thaumaturge', target: 'У последней контрольной точки проверь фласку. В бою оставляй место для уклонения от лучей и размашистых атак.', label: 'Doryani' },
     ],
-    tip: 'После победы вернись в Ziggurat Encampment, закончи диалоги с Doryani и Alva и отправляйся в Kingsmarch.',
+    tip: 'После победы вернись в Ziggurat Encampment, закончи диалоги с [[Doryani]] и [[Alva]] и отправляйся в Kingsmarch.',
   },
 };
