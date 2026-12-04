@@ -206,7 +206,7 @@ function renderRoute(act) {
     return `${groupHeading}
       <button type="button" class="route-step ${step.kind === 'optional' ? 'route-optional' : ''}"
         data-go="${step.id}" id="route-${step.id}" ${preview ? 'aria-current="step"' : ''}>
-        <span class="route-marker ${completed ? 'is-done' : ''}" aria-hidden="true">${completed ? '✓' : ''}</span>
+        <span class="route-marker${completed ? ' is-done' : ''}" aria-hidden="true"></span>
         <span>${escape(step.routeLabel ?? step.name)}${current ? '<small class="current-caption">Текущий шаг</small>' : ''}</span>
         ${completed ? '<span class="sr-only">Отмечено как пройдено</span>' : ''}
         ${highlights.length ? '<span class="route-reward" aria-label="Постоянная награда">✦</span>' : ''}

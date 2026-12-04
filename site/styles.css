@@ -131,15 +131,26 @@ input[type='checkbox'] { width: 1.05rem; height: 1.05rem; margin: .15rem 0 0; ac
 }
 .route-step:hover { background: var(--surface-raised); }
 .route-step[aria-current] { background: #393326; border-color: #896c46; color: #fff0d9; }
-.route-marker { width: .8rem; height: .8rem; border: 1px solid var(--border-strong); border-radius: 100%; }
-.route-step[aria-current] .route-marker { border-color: var(--accent); }
-.route-marker.is-done {
+.route-marker {
   display: grid;
   place-items: center;
-  border-color: transparent;
-  color: var(--green);
-  font-size: .85rem;
-  line-height: 1;
+  width: .95rem;
+  height: .95rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+}
+.route-step[aria-current] .route-marker:not(.is-done) { border-color: var(--accent); }
+.route-marker.is-done {
+  border-color: var(--green);
+  background: var(--green);
+  color: #15231e;
+}
+.route-marker.is-done::before {
+  content: '';
+  width: .62rem;
+  height: .62rem;
+  background: currentColor;
+  clip-path: polygon(0 50%, 16% 34%, 39% 57%, 84% 12%, 100% 28%, 39% 88%);
 }
 .route-optional:not([aria-current]) { color: var(--muted); }
 .current-caption { display: block; color: var(--accent); padding-top: .15rem; font-size: .8rem; }
