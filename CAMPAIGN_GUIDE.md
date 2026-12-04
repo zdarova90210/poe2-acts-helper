@@ -645,27 +645,27 @@ Una's Lute — +2 пассивных очка
 | Sandswept Marsh         | Найти Orok Campfire и Lesser Jeweller's Orb. Продолжить в город             |
 | Ziggurat Encampment     | Сюжетные диалоги, обновление экипировки                                     |
 | Jungle Ruins            | Убить Mighty Silverfist, найти Venom Crypts и Stone Altar                   |
-| The Venom Crypts        | Забрать Corpse-snake Venom, получить постоянный бонус                       |
+| The Venom Crypts        | Найти тело в Den of the Serpent Priestess. В городе сдать яд Servi           |
 | Infested Barrens        | Двигаться от леса к области гнёзд насекомых, искать выход по периметру      |
 | Mystic Refuge           | Необязательная локация крафтовой механики                                   |
 | Chimeral Wetlands       | Убить Xyclucian, забрать Ultimatum. Активировать waypoint у Temple of Chaos |
 | Jiquani's Machinarium   | Искать малые Soul Cores, открывать двери. Убить Blackjaw                    |
 | Jiquani's Sanctum       | Активировать два генератора, убить Zicoatl и забрать Large Soul Core        |
 | Jungle Ruins            | Вернуться к Stone Altar и открыть Matlan Waterways                          |
-| The Matlan Waterways    | Наступать на нажимные плиты, осушать каналы                                 |
-| The Azak Bog            | Убить Ignagduk ради Spirit. При необходимости фармить опыт                  |
-| Temple / Trial of Chaos | Получить следующие два Ascendancy Points, если готов                        |
+| The Matlan Waterways    | Наступать на плиты и осушать каналы. Найти ответвление в The Azak Bog         |
+| The Azak Bog            | Убить Ignagduk и использовать Gemrot Skull ради +30 Spirit                   |
+| Temple / Trial of Chaos | Пройти четыре раунда и активировать алтарь. Можно пройти сразу после Xyclucian или вернуться после болота |
 | The Drowned City        | Активировать waypoint, искать Apex of Filth и Molten Vault                  |
-| The Molten Vault        | Убить Mektul и забрать молот для открытия Reforging Bench                   |
+| The Molten Vault        | Убить Mektul и сдать The Hammer of Kamasa Oswald для Reforging Bench         |
 | Apex of Filth           | Убить Queen of Filth, забрать Temple Door Idol                              |
 | Ziggurat Encampment     | Открыть Temple of Kopec с помощью идола                                     |
 | Temple of Kopec         | Убить Ketzuli, поговорить с Alva, вернуться в город                         |
-| Utzaal                  | Убить Viper Napuatzi, найти Sacrificial Heart                               |
-| Aggorat                 | Выполнить Blood Sacrifice ради +2 пассивных очков                           |
+| Utzaal                  | Убить Viper Napuatzi. Ищи Sacrificial Heart у Vaal Goliaths по пути         |
+| Aggorat                 | На Sacrificial Dais используй сердце и кинжал ради +2 пассивных очков       |
 | The Black Chambers      | Убить Doryani                                                               |
 | Ziggurat Encampment     | Завершить сюжетную последовательность и отправиться в Kingsmarch            |
 
-Маршрут сверялся с актуальными руководствами от 30 ноября и 1 декабря, а также PoE2DB.
+Маршрут и ориентиры сверены 4 декабря 2026 года для **0.5.5h**, обычной кампании новым персонажем. [Карты Odealo](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-3-walkthrough), [маршрут и уровни зон PoE2 Forge](https://www.poe2forge.com/guides/path-of-exile-2-act-3-walkthrough/), [этапы Legacy of the Vaal](https://poe2db.tw/us/Legacy_of_the_Vaal).
 
 ### 7.2. Самые полезные ориентиры
 
@@ -699,7 +699,7 @@ Lesser Jeweller's Orb является крайне полезным гаран�
 
 **Matlan Waterways**
 
-В текущем патче вместо большинства рычагов используются нажимные плиты. Достаточно пробежать по ним. Локация преимущественно линейная.
+Наступай на плиты и продолжай по открывшемуся каналу. Финальный участок уже осушен. По пути отыщи ответвление в The Azak Bog, затем вернись к Alva у подножия зиккурата. [Патчноут 0.5.0](https://www.pathofexile.com/forum/view-thread/3932540#:~:text=The%20Waterways%20levers%20have%20been%20turned%20into%20pressure%20pads), [Odealo — The Matlan Waterways](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-3-walkthrough#:~:text=8.%20The%20Matlan%20Waterways).
 
 [Иллюстрация из исходного ответа — Aggorat - Path of Exile 2 Wiki - poe2](https://images.openai.com/static-rsc-4/zcSysdurQ9ESBiIom30guHG6l9afcENL4ON0i--EWtNxd8sdlEqssDiHpz5MFW3CTfHFUIXjWjTQRuv9EGcLG4C6h77vdJIQzhiR3jI445GZa3nT_VF3jXzAorJWFMunlSXQPY33Lnsj1xPv5YHkjWJK-9lpBPxIKHQ0XUkZwCM?purpose=inline)
 
@@ -725,7 +725,7 @@ Lesser Jeweller's Orb является крайне полезным гаран�
 
 Здесь есть важное уточнение: **в текущей версии уровень самой локации — 40.** Поэтому, несмотря на рекомендации некоторых гайдов фармить здесь уже на 31–32 уровне, я бы не стал намеренно приходить туда настолько недокачанным. Для комфортного прохождения разумнее иметь около 35–38 уровня.
 
-В конце концов убивай ведьму и получай ещё 30 Spirit.
+После победы над Ignagduk используй Gemrot Skull, чтобы получить +30 Spirit. [Odealo — The Azak Bog](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-3-walkthrough#:~:text=Consume%20the%20Gemrot%20Skull).
 
 ### 7.4. Как не отстать по опыту в начале третьего акта
 
@@ -767,7 +767,7 @@ Lesser Jeweller's Orb является крайне полезным гаран�
 - [ ] Blackjaw — +10% Fire Resistance
 - [ ] Ignagduk — +30 Spirit
 - [ ] Aggorat — +2 Passive Points
-- [ ] Trial of Chaos — Ascendancy Points
+- [ ] Trial of Chaos — два очка восхождения за сюжетное испытание
 - [ ] Mektul — Reforging Bench
 
 <a id="act-iv"></a>

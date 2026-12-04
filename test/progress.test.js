@@ -26,7 +26,7 @@ test('every step and reward has a unique ID and each reference resolves', () => 
       ids.add(step.id);
       assert.equal(nextPosition(findPosition(step.id)), positions[index + 1]);
       if (step.tip) assert.ok(tips[step.tip]);
-      if (act.number <= 2) assert.ok(step.navigation, `${step.name} is missing navigation guidance`);
+      if (act.number <= 3) assert.ok(step.navigation, `${step.name} is missing navigation guidance`);
       if (step.navigation) {
         const hint = navigation[step.navigation];
         assert.ok(hint?.sources.length);
