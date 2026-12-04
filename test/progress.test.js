@@ -27,6 +27,19 @@ test('every step and reward has a unique ID and each reference resolves', () => 
       ids.add(step.id);
       assert.equal(nextPosition(findPosition(step.id)), positions[index + 1]);
       if (step.tip) assert.ok(tips[step.tip]);
+      assert.ok(step.task || step.objectives?.length, step.id);
+      const objectiveRewards = new Set();
+      for (const objective of step.objectives ?? []) {
+        assert.ok(['boss', 'item', 'interaction'].includes(objective.kind), step.id);
+        assert.ok(objective.name || objective.reward, step.id);
+        assert.ok([objective.reward, objective.item, objective.result].filter(Boolean).length <= 1, step.id);
+        if (objective.reward) {
+          const reward = act.rewards.find(({ id }) => id === objective.reward);
+          assert.equal(reward?.step, step.id);
+          assert.ok(!objectiveRewards.has(objective.reward));
+          objectiveRewards.add(objective.reward);
+        }
+      }
       if (act.number <= 4) assert.ok(step.navigation, `${step.name} is missing navigation guidance`);
       if (step.navigation) {
         const hint = navigation[step.navigation];
@@ -41,6 +54,7 @@ test('every step and reward has a unique ID and each reference resolves', () => 
       assert.ok(!ids.has(reward.id));
       ids.add(reward.id);
       assert.equal(findPosition(reward.step)?.act, act);
+      assert.ok(findPosition(reward.step).step.objectives?.some((objective) => objective.reward === reward.id), reward.id);
     }
   }
   assert.deepEqual([...usedMaps].sort(), Object.keys(navigation).sort());

@@ -21,8 +21,13 @@ const browserStorage = {
 const stepStatuses = {
   required: 'Обязательный',
   reward: 'По желанию · награда',
-  optional: 'По желанию',
+  optional: 'Необязательный',
   conditional: 'По журналу заданий',
+};
+const objectiveLabels = {
+  boss: 'Босс',
+  item: 'Предмет',
+  interaction: 'Цель',
 };
 const guide = element('guide-dialog');
 const guideSearch = element('guide-search');
@@ -87,15 +92,41 @@ function benefit(reward) {
   return reward.benefit;
 }
 
-function rewardCheck(reward, scope, checked) {
+function rewardCheck(reward, scope, checked, content) {
+  const label = content ?? `<strong>${escape(reward.name)}</strong><small>${escape(benefit(reward))}</small>`;
   return `
     <label class="reward-check" for="${scope}-${reward.id}">
       <input type="checkbox" id="${scope}-${reward.id}" data-reward="${reward.id}" ${checked ? 'checked' : ''}>
-      <span>
-        <strong>${escape(reward.name)}</strong>
-        <small>${escape(benefit(reward))}</small>
-      </span>
+      <span>${label}</span>
     </label>
+  `;
+}
+
+function objectiveRow(objective, rewards, status) {
+  const reward = rewards.find(({ id }) => id === objective.reward);
+  const label = objectiveLabels[objective.kind];
+  const name = objective.name ?? reward?.name;
+  let result = escape(objective.result ?? '');
+  if (objective.item) result = `<strong class="objective-item">${escape(objective.item)}</strong>`;
+  if (reward) {
+    result = rewardCheck(reward, 'step', run.claimed.includes(reward.id),
+      `<span class="sr-only">${escape(reward.name)} </span>${escape(benefit(reward))}`);
+  }
+  return `
+    <li>
+      <span class="objective-marker objective-marker-${objective.kind}" aria-hidden="true"></span>
+      <div class="objective-line">
+        <strong class="objective-name objective-name-${objective.kind}">
+          <span class="sr-only">${label} </span>
+          ${escape(name)}
+        </strong>
+        ${objective.optional && status !== 'optional' ? '<small class="objective-status">По желанию</small>' : ''}
+        ${result ? `<span class="objective-outcome">
+          <span class="objective-arrow" aria-hidden="true">→</span>${result}
+        </span>` : ''}
+      </div>
+      ${objective.note ? `<p class="objective-note">${escape(objective.note)}</p>` : ''}
+    </li>
   `;
 }
 
@@ -270,34 +301,39 @@ function renderStage(position) {
   const next = act.steps[index + 1];
   const previous = act.steps[index - 1];
   const rewards = act.rewards.filter(({ step: owner }) => owner === step.id);
+  const objectives = step.objectives ?? [];
+  const standaloneRewards = rewards.filter(({ id }) => !objectives.some(({ reward }) => reward === id));
   const tip = tips[step.tip];
   const hint = navigation[step.navigation];
   const status = Object.hasOwn(stepStatuses, step.kind) ? step.kind : 'required';
   const canSkip = step.kind === 'optional' || step.kind === 'conditional';
   const proceedLabel = run.completed.includes(step.id) ? 'Дальше' : 'Готово, дальше';
   stage.innerHTML = `
-    <article class="card panel${hint ? ' card-with-map' : ''}">
+    <article class="card panel step-card">
       <div class="card-meta"><span>Акт ${act.roman} · ${escape(act.name)}</span>${backToRun}</div>
       <div class="location-heading">
         <h1 id="stage-title" tabindex="-1">${escape(step.name)}</h1>
-        <div class="location-meta">
-          <div class="step-statuses">
-            <span class="step-status step-status-${status}">${stepStatuses[status]}</span>
-            ${run.completed.includes(step.id) ? '<span class="step-status step-status-done">Шаг пройден</span>' : ''}
-          </div>
-          ${locationLevels(step)}
+        <div class="step-statuses">
+          <span class="step-status step-status-${status}">${stepStatuses[status]}</span>
+          ${run.completed.includes(step.id) ? '<span class="step-status step-status-done">Шаг пройден</span>' : ''}
         </div>
       </div>
-      <div class="task-block">
-        <h2>Что сделать</h2>
-        <p class="task">${escape(step.task)}</p>
+      ${locationLevels(step)}
+      <div class="step-main">
+        ${step.task ? `<p class="task">${escape(step.task)}</p>` : ''}
+        ${objectives.length ? `<ul class="objective-list" aria-label="Цели в локации">
+          ${objectives.map((objective) => objectiveRow(objective, rewards, status)).join('')}
+        </ul>` : ''}
         ${step.detail ? `<p class="detail">${escape(step.detail)}</p>` : ''}
       </div>
-      ${rewards.length ? `<div class="step-rewards">${rewards.map((reward) => rewardCheck(
+      ${standaloneRewards.length ? `<div class="step-rewards">${standaloneRewards.map((reward) => rewardCheck(
         reward, 'step', run.claimed.includes(reward.id),
       )).join('')}</div>` : ''}
       <div class="next-block">
-        <div><h2>Дальше по маршруту</h2><strong>${next ? escape(next.routeLabel ?? next.name) : `Итоги акта ${act.roman}`}</strong></div>
+        <p class="next-location"><span>Дальше <span aria-hidden="true">→</span></span>
+          <strong>${next ? escape(next.routeLabel ?? next.name) : `Итоги акта ${act.roman}`}</strong>
+          ${next?.kind === 'optional' ? '<small>По желанию</small>' : ''}
+        </p>
         <div class="actions">
           ${previous ? goButton(previous.id, 'Назад') : ''}
           ${atCurrent && canSkip ? `<button type="button" class="text-button" id="skip-step">${step.kind === 'conditional' ? 'Пропустить, если нет цели' : 'Пропустить'}</button>` : ''}
