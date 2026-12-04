@@ -277,6 +277,13 @@ input[type='checkbox'] { width: 1.05rem; height: 1.05rem; margin: .15rem 0 0; ac
 .step-status-required { --frame-fill: #3b3023; --frame-edge: #846644; color: var(--accent-strong); }
 .step-status-conditional { --frame-fill: #24323b; --frame-edge: #4d687b; color: var(--blue); }
 .step-status-reward, .step-status-done { --frame-fill: #26352e; --frame-edge: #4f6e5e; color: var(--green); }
+.location-meta {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .75rem;
+}
 .location-levels {
   display: flex;
   flex-wrap: wrap;
@@ -299,6 +306,44 @@ input[type='checkbox'] { width: 1.05rem; height: 1.05rem; margin: .15rem 0 0; ac
   text-underline-offset: .18em;
 }
 .level-help:hover { color: var(--accent-strong); }
+.equipment-controls { display: flex; gap: .3rem; margin-inline-start: auto; }
+.button.equipment-button {
+  --frame-cut: .27rem;
+  --frame-edge: var(--border);
+  --frame-fill: var(--surface-raised);
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 0;
+  padding: 0;
+}
+.equipment-button img { filter: grayscale(1); opacity: .87; pointer-events: none; }
+.button.equipment-button:is(.has-upgrade, [aria-expanded="true"], :focus-visible) { --frame-edge: var(--bronze-bright); }
+.equipment-button:is(.has-upgrade, [aria-expanded="true"], :focus-visible) img { filter: none; opacity: 1; }
+@media (hover: hover) {
+  .button.equipment-button:hover { --frame-edge: var(--bronze-bright); }
+  .equipment-button:hover img { filter: none; opacity: 1; }
+}
+.equipment-panel {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  width: min(100%, 21rem);
+  max-height: 65vh;
+  padding: .65rem .85rem;
+  overflow: auto;
+  border-top-color: var(--bronze-bright);
+  background: var(--surface-raised);
+  box-shadow: 0 .45rem 1.1rem #0009;
+}
+.equipment-tiers { width: 100%; margin: .35rem 0; border-collapse: collapse; font-size: .875rem; }
+.equipment-tiers :is(th, td) { padding: .16rem .35rem; text-align: start; }
+.equipment-tiers th { font-variant-numeric: tabular-nums; }
+.equipment-tiers thead { color: var(--muted); border-bottom: 1px solid var(--border-strong); }
+.equipment-tiers tbody th { font-weight: 400; }
+.equipment-tier-current { background: #3b3023; color: var(--accent-strong); }
+.equipment-note { color: var(--muted); font-size: .8125rem; }
+.equipment-note + .equipment-note { margin-top: .25rem; }
 .step-main { margin-top: .72rem; }
 .task { color: var(--strong); font-size: clamp(1.08rem, 1.5vw, 1.25rem); line-height: 1.45; }
 .step-card .task { font-size: clamp(1rem, 1.45vw, 1.1rem); }
@@ -617,6 +662,8 @@ dialog::backdrop { background: #000000b8; }
   .step-status { border-color: CanvasText; }
   .button-quiet { border-color: transparent; }
   .act-tab[aria-current], .guide-topic[open], .button-primary { border-color: Highlight; }
+  .button.equipment-button:is(.has-upgrade, [aria-expanded="true"]) { border-color: Highlight; }
+  .equipment-tier-current { outline: 1px solid Highlight; outline-offset: -1px; }
 }
 
 @media (max-width: 1090px) {

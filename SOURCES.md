@@ -11,6 +11,13 @@
 - Уровни зон актов I–III сверены по таблицам игровых зон. Для ветвей рога указан базовый уровень, так как фактический повышается при закрытии других ветвей. Для Trial of the Sekhemas ориентир зависит от выбранной Barya. Для Trial of Chaos используется уровень сюжетного Chimeral Inscribed Ultimatum. [Акт I — PoE2DB](https://poe2db.tw/us/Act_1), [акт II — PoE2DB](https://poe2db.tw/us/Act_2), [масштабирование ветвей и Barya — Odealo](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-2-walkthrough), [акт III — PoE2DB](https://poe2db.tw/us/Act_3), [Trial of Chaos — данные ключей PoE2DB](https://poe2db.tw/us/The_Trial_of_Chaos).
 - Диапазоны ранних островов акта IV сверены по карте зон и свежему прохождению. Порог персонажа показан для нижнего и верхнего уровня зоны. Статус по журналу используется там, где сюжетная цель зависит от распределения частей оружия и Matiki. Journey’s End и ветка Hinekora помечены как ответвления за постоянной наградой. [Связи зон — PoE2DB](https://poe2db.tw/us/Act_4), [уровни и островные цели — Odealo](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-4-walkthrough#:~:text=The%20first%20island%20areas), [этапы The Search — PoE2DB](https://poe2db.tw/us/The_Search).
 
+### Пороги экипировки
+
+Проверены 4 декабря 2026 года для обычной кампании **0.5.5h**. Подсветка напоминает об улучшении на первом подходящем шаге маршрута по известному или нижнему уровню зоны. Для переменного уровня это ориентир. [Патчноут GGG 0.5.5h](https://www.pathofexile.com/forum/view-thread/4016665).
+
+- Обычные Life Flask и Mana Flask имеют одинаковые ступени. Lesser доступна со старта, следующие базы требуют уровни персонажа 4, 10, 16, 23, 30, 40, 50 и 60. [Таблица баз фласок на PoE2DB](https://poe2db.tw/us/Flasks#:~:text=Flask%20%2F18).
+- Для обычных префиксов скорости на ботинках пороги уровня предмета 1, 16, 33, 46, 65 и 82 соответствуют +10%, +15%, +20%, +25%, +30% и +35%. Сверяй уровень предмета в игре. [Префиксы скорости на PoE2DB](https://poe2db.tw/us/Movement_speed#:~:text=Runner%27s).
+
 ### Цели и награды в карточках актов I–IV
 
 Переход после The Red Vale сверили 4 декабря 2026 года для **0.5.5h**. Сначала нужно отнести Runed Girdles к Renly в Clearfell Encampment и получить Runed Spikes. Затем можно вернуться в The Grelwood к Tree of Souls. [Порядок сдачи и печатей — PoE2DB](https://poe2db.tw/us/Act_1#:~:text=After%20acquiring%20all%20three%20Runed%20Girdles), [визит в лагерь — GuyThatDies](https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies#:~:text=Pick%20up%20the%20Runed%20Spikes%20from%20Renly).

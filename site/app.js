@@ -1,9 +1,11 @@
 import {
   acts, campaign, findPosition, nextPosition, startingStep, summaryId,
 } from './data/campaign.js';
+import { equipmentReminders } from './data/equipment.js';
 import { experienceSource, minimumLevelForExperience } from './data/experience.js';
 import { navigation } from './data/navigation.js';
 import { tipReview, tips } from './data/tips.js';
+import { enableEquipmentControls, equipmentControls } from './equipment.js';
 import { drawNavigationMap, mapColors } from './navigation-map.js';
 import {
   completeStep, newRun, readProgress, rewardTotals, setActCompleted,
@@ -34,6 +36,8 @@ const guideSearch = element('guide-search');
 const guideContent = element('guide-content');
 const reset = element('reset-dialog');
 const steps = element('steps');
+const upgradesByStep = equipmentReminders(acts);
+enableEquipmentControls(element('stage'));
 let { run, available } = readProgress(browserStorage);
 let routeOpen = false;
 let viewing = findPosition(location.hash.slice(1)) ? location.hash.slice(1) : run.current;
@@ -354,7 +358,10 @@ function renderStage(position) {
           ${run.completed.includes(step.id) ? '<span class="step-status step-status-done">Шаг пройден</span>' : ''}
         </div>
       </div>
-      ${locationLevels(step)}
+      <div class="location-meta">
+        ${locationLevels(step)}
+        ${equipmentControls(upgradesByStep.get(step.id))}
+      </div>
       <div class="step-main">
         ${step.task ? `<p class="task">${guideText(step.task)}</p>` : ''}
         ${objectives.length ? `<ul class="objective-list" aria-label="Цели в локации">
