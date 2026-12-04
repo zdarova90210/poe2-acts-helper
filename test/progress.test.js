@@ -1,0 +1,71 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { acts, findPosition, nextPosition, startingStep, summaryId } from '../site/data/campaign.js';
+import { tips } from '../site/data/tips.js';
+import {
+  completeStep, newRun, readProgress, rewardTotals, setActCompleted,
+  setReward, storageKey, writeProgress,
+} from '../site/progress.js';
+
+function memoryStorage(initial) {
+  const records = new Map(initial === undefined ? [] : [[storageKey, initial]]);
+  return {
+    getItem: (key) => records.get(key) ?? null,
+    setItem: (key, value) => records.set(key, value),
+  };
+}
+
+test('every step and reward has a unique ID and each reference resolves', () => {
+  const ids = new Set();
+  for (const act of acts) {
+    const positions = [...act.steps.map(({ id }) => id), summaryId(act)];
+    for (const [index, step] of act.steps.entries()) {
+      assert.ok(!ids.has(step.id));
+      ids.add(step.id);
+      assert.equal(nextPosition(findPosition(step.id)), positions[index + 1]);
+      if (step.tip) assert.ok(tips[step.tip]);
+    }
+    for (const reward of act.rewards) {
+      assert.ok(!ids.has(reward.id));
+      ids.add(reward.id);
+      assert.equal(findPosition(reward.step)?.act, act);
+    }
+  }
+});
+
+test('step and reward marks are restored on a later visit', () => {
+  const storage = memoryStorage();
+  const next = nextPosition(findPosition(startingStep));
+  const run = setReward(completeStep(newRun(), startingStep, next), 'freythorn-spirit', true);
+  assert.equal(writeProgress(storage, run), true);
+  assert.deepEqual(readProgress(storage), { run, available: true });
+  assert.deepEqual(rewardTotals(acts[0], run.claimed).spirit, { collected: 30, total: 30 });
+});
+
+test('bulk marking and clearing affect only steps of the selected act', () => {
+  const current = acts[1].steps[0].id;
+  const run = { ...newRun(), completed: [current], current, claimed: ['crowbell-passives'] };
+  const marked = setActCompleted(run, acts[0], true);
+  assert.equal(marked.completed.length, acts[0].steps.length + 1);
+  assert.deepEqual(setActCompleted(marked, acts[0], false), run);
+});
+
+test('if the saved step was removed, other persistent marks survive', () => {
+  const storage = memoryStorage(JSON.stringify({
+    version: 1, act: 1, current: 'removed-step',
+    completed: [startingStep, 'removed-step'], claimed: ['freythorn-spirit'],
+  }));
+  const { run } = readProgress(storage);
+  assert.equal(run.current, nextPosition(findPosition(startingStep)));
+  assert.deepEqual(run.completed, [startingStep]);
+  assert.deepEqual(run.claimed, ['freythorn-spirit']);
+});
+
+test('unavailable or newer storage is reported without rewriting it', () => {
+  const saved = JSON.stringify({ version: 2 });
+  const newer = memoryStorage(saved);
+  assert.equal(readProgress(newer).available, false);
+  assert.equal(newer.getItem(storageKey), saved);
+  const denied = { getItem() { throw new Error('Disabled'); } };
+  assert.deepEqual(readProgress(denied), { run: newRun(), available: false });
+});

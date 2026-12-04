@@ -1,0 +1,327 @@
+import {
+  acts, campaign, findPosition, nextPosition, startingStep, summaryId,
+} from './data/campaign.js';
+import { tips } from './data/tips.js';
+import {
+  completeStep, newRun, readProgress, rewardTotals, setActCompleted,
+  setReward, storageKey, writeProgress,
+} from './progress.js';
+
+const element = (id) => document.getElementById(id);
+const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+}[character]));
+const browserStorage = {
+  getItem: (key) => window.localStorage.getItem(key),
+  setItem: (key, value) => window.localStorage.setItem(key, value),
+};
+const stepKinds = {
+  town: 'Город',
+  reward: 'Постоянная награда',
+  optional: 'По желанию',
+};
+const guide = element('guide-dialog');
+const reset = element('reset-dialog');
+const steps = element('steps');
+let { run, available } = readProgress(browserStorage);
+let routeOpen = false;
+let viewing = findPosition(location.hash.slice(1)) ? location.hash.slice(1) : run.current;
+
+element('patch-note').textContent =
+  `Ранний доступ ${campaign.previewPatch} · маршрут и награды требуют сверки для ${campaign.targetPatch}`;
+element('guide-topics').innerHTML = Object.entries(tips).map(([id, tip]) => `
+  <details class="guide-topic" id="topic-${id}">
+    <summary><strong>${escape(tip.label)}</strong><span>${escape(tip.summary)}</span></summary>
+    <p>${escape(tip.detail)}</p>
+  </details>
+`).join('');
+
+function goButton(id, text, className = 'button') {
+  return `<button type="button" class="${className}" data-go="${id}">${escape(text)}</button>`;
+}
+
+function benefit(reward) {
+  if (reward.kind === 'passives') return `+${reward.value} очка наборов оружия`;
+  if (reward.kind === 'spirit') return `+${reward.value} Spirit`;
+  return reward.benefit;
+}
+
+function rewardCheck(reward, scope, checked) {
+  return `
+    <label class="reward-check" for="${scope}-${reward.id}">
+      <input type="checkbox" id="${scope}-${reward.id}" data-reward="${reward.id}" ${checked ? 'checked' : ''}>
+      <span>
+        <strong>${escape(reward.name)}</strong>
+        <small>${escape(benefit(reward))}</small>
+      </span>
+    </label>
+  `;
+}
+
+function renderActs(position, active) {
+  element('act-tabs').innerHTML = acts.map((act) => {
+    const done = act.steps.filter(({ id }) => run.completed.includes(id)).length;
+    const selected = act === position.act;
+    const destination = act === active.act ? run.current : act.steps[0].id;
+    return `
+      <button type="button" class="act-tab" id="act-tab-${act.number}" data-go="${destination}" ${selected ? 'aria-current="true"' : ''}>
+        <span><strong>Акт ${act.roman}</strong><small>${escape(act.region)}</small></span>
+        <span class="act-count" aria-label="Пройдено ${done} из ${act.steps.length} шагов">${done}/${act.steps.length}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function renderRoute(act) {
+  const done = act.steps.filter(({ id }) => run.completed.includes(id)).length;
+  const allDone = done === act.steps.length;
+  element('route-progress').textContent = `${done} из ${act.steps.length} шагов отмечено`;
+  element('toggle-route').textContent = routeOpen ? 'Свернуть' : 'Показать';
+  element('toggle-route').setAttribute('aria-expanded', String(routeOpen));
+  element('route-body').classList.toggle('is-open', routeOpen);
+  element('route-controls').innerHTML = `
+    <label class="bulk-control"><input type="checkbox" id="bulk-check" ${allDone ? 'checked' : ''}>Все шаги пройдены</label>
+    ${done && !allDone ? '<button type="button" class="text-button" id="clear-steps">Снять все отметки шагов</button>' : ''}
+  `;
+  element('bulk-check').indeterminate = done > 0 && !allDone;
+  const scroll = steps.scrollTop;
+  let group = '';
+  steps.innerHTML = act.steps.map((step) => {
+    const groupHeading = step.group && step.group !== group
+      ? `<p class="route-group">${escape(step.group)}</p>` : '';
+    group = step.group;
+    const completed = run.completed.includes(step.id);
+    const current = step.id === run.current;
+    const preview = viewing === step.id;
+    const highlights = act.rewards.filter(({ step: owner, kind }) => owner === step.id && kind);
+    return `${groupHeading}
+      <button type="button" class="route-step ${step.kind === 'optional' ? 'route-optional' : ''}"
+        data-go="${step.id}" id="route-${step.id}" ${preview ? 'aria-current="step"' : ''}>
+        <span class="route-marker ${completed ? 'is-done' : ''}" aria-hidden="true">${completed ? '✓' : ''}</span>
+        <span>${escape(step.name)}${current ? '<small class="current-caption">Текущий шаг</small>' : ''}</span>
+        ${completed ? '<span class="sr-only">Отмечено как пройдено</span>' : ''}
+        ${highlights.length ? '<span class="route-reward" aria-label="Постоянная награда">✦</span>' : ''}
+      </button>`;
+  }).join('') + goButton(summaryId(act), 'Итоги акта', 'route-summary text-button');
+  steps.scrollTop = scroll;
+}
+
+function renderRewards(act) {
+  const totals = rewardTotals(act, run.claimed);
+  const claimed = act.rewards.filter(({ id }) => run.claimed.includes(id)).length;
+  element('rewards').innerHTML = `
+    <div class="panel-heading">
+      <div><h2 id="rewards-heading">Награды акта</h2><p>${claimed} из ${act.rewards.length} получено</p></div>
+    </div>
+    <div class="reward-totals">
+      <div><span>${totals.passives.collected}<small> / ${totals.passives.total}</small></span><p>Пассивные очки</p></div>
+      <div><span>${totals.spirit.collected}<small> / ${totals.spirit.total}</small></span><p>Spirit</p></div>
+    </div>
+    <div class="reward-list">
+      ${act.rewards.map((reward) => `
+        <div class="reward-row">
+          ${rewardCheck(reward, 'checklist', run.claimed.includes(reward.id))}
+          ${goButton(reward.step, findPosition(reward.step).step.name, 'text-button reward-location')}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function sources(act) {
+  return `
+    <details class="sources">
+      <summary>Версия и источники</summary>
+      <p>Новый персонаж · ранний доступ ${campaign.previewPatch} · сверка материалов ${campaign.reviewedOn}. Данные ${campaign.targetPatch} требуют проверки.</p>
+      ${act.notes ? `<p>${escape(act.notes)}</p>` : ''}
+      <ul>${[...act.sources, ['Анонс 1.0 от GGG', campaign.releaseSource]].map(([title, url]) => `
+        <li><a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(title)}</a></li>
+      `).join('')}</ul>
+    </details>
+  `;
+}
+
+function renderStage(position) {
+  const { act, step, index } = position;
+  const stage = element('stage');
+  const atCurrent = run.current === viewing;
+  const backToRun = atCurrent ? '' : goButton(run.current, 'К текущему шагу', 'text-button return-to-run');
+
+  if (!step) {
+    const remaining = act.rewards.filter(({ id }) => !run.claimed.includes(id));
+    const nextAct = acts[acts.indexOf(act) + 1];
+    stage.innerHTML = `
+      <article class="card panel summary">
+        <div class="card-meta"><span>Акт ${act.roman} · ${escape(act.name)}</span>${backToRun}</div>
+        <h1 id="stage-title" tabindex="-1">Итоги акта ${act.roman}</h1>
+        <p class="task">${remaining.length ? 'Проверь, что осталось забрать.' : 'Все награды из списка отмечены.'}</p>
+        ${remaining.length ? `<ul class="summary-list">${remaining.map((reward) => `
+          <li>${goButton(reward.step, reward.name, 'text-button')}<span>${escape(benefit(reward))}</span></li>
+        `).join('')}</ul>` : ''}
+        ${nextAct ? `
+          <div class="actions"><button type="button" class="button button-primary" id="next-act"
+            data-start="${nextAct.steps[0].id}">Начать акт ${nextAct.roman}</button></div>
+        ` : '<p class="muted">Акт IV завершает маршрут этой версии сайта.</p>'}
+      </article>${sources(act)}`;
+    return;
+  }
+
+  const next = act.steps[index + 1];
+  const previous = act.steps[index - 1];
+  const rewards = act.rewards.filter(({ step: owner }) => owner === step.id);
+  const tip = tips[step.tip];
+  const proceedLabel = run.completed.includes(step.id) ? 'Дальше' : 'Готово, дальше';
+  stage.innerHTML = `
+    <article class="card panel">
+      <div class="card-meta"><span>Акт ${act.roman} · ${escape(act.name)}</span>${backToRun}</div>
+      <div class="location-heading">
+        <h1 id="stage-title" tabindex="-1">${escape(step.name)}</h1>
+        <div class="location-meta">
+          ${stepKinds[step.kind] ? `<span class="tag">${stepKinds[step.kind]}</span>` : ''}
+          ${step.areaLevel ? `<span class="tag">Уровень зоны ${step.areaLevel}</span>` : ''}
+          ${run.completed.includes(step.id) ? '<span class="tag tag-done">Шаг пройден</span>' : ''}
+        </div>
+      </div>
+      <div class="task-block">
+        <h2>Что сделать</h2>
+        <p class="task">${escape(step.task)}</p>
+        ${step.detail ? `<p class="detail">${escape(step.detail)}</p>` : ''}
+      </div>
+      ${rewards.length ? `<div class="step-rewards">${rewards.map((reward) => rewardCheck(
+        reward, 'step', run.claimed.includes(reward.id),
+      )).join('')}</div>` : ''}
+      <div class="next-block">
+        <div><h2>Дальше по маршруту</h2><strong>${next ? escape(next.name) : `Итоги акта ${act.roman}`}</strong></div>
+        <div class="actions">
+          ${previous ? goButton(previous.id, 'Назад') : ''}
+          ${atCurrent && step.kind === 'optional' ? '<button type="button" class="text-button" id="skip-step">Пропустить</button>' : ''}
+          <button type="button" class="button button-primary" id="primary-action">${atCurrent ? proceedLabel : 'Сделать текущим'}</button>
+        </div>
+      </div>
+    </article>
+    ${tip ? `<aside class="step-tip">
+      <div><strong>${escape(tip.label)}</strong><p>${escape(tip.summary)}</p></div>
+      <button type="button" class="text-button" data-guide="${step.tip}">Подробнее</button>
+    </aside>` : ''}
+    ${sources(act)}
+  `;
+}
+
+function render() {
+  const focused = document.activeElement?.id;
+  const position = findPosition(viewing);
+  renderActs(position, findPosition(run.current));
+  renderRoute(position.act);
+  renderStage(position);
+  renderRewards(position.act);
+  element('storage-status').textContent = available
+    ? 'Прогресс сохраняется в этом браузере'
+    : 'Сохранение недоступно. Отметки действуют до перезагрузки страницы.';
+  if (focused) element(focused)?.focus({ preventScroll: true });
+}
+
+function navigate(id, replace = false) {
+  const position = findPosition(id);
+  if (!position) return;
+  const actChanged = position.act !== findPosition(viewing).act;
+  viewing = id;
+  if (location.hash !== `#${id}`) {
+    history[replace ? 'replaceState' : 'pushState'](null, '', `#${id}`);
+  }
+  render();
+  if (actChanged) steps.scrollTop = 0;
+  const activeStep = element(`route-${viewing}`);
+  if (activeStep) {
+    const top = activeStep.getBoundingClientRect().top - steps.getBoundingClientRect().top;
+    if (top < 0 || top + activeStep.offsetHeight > steps.clientHeight) steps.scrollTop += top;
+  }
+  element('stage-title').focus();
+}
+
+function update(next, force = false) {
+  run = next;
+  if (available || force) available = writeProgress(browserStorage, run);
+}
+
+function showGuide(topicId) {
+  guide.showModal();
+  if (topicId) {
+    const topic = element(`topic-${topicId}`);
+    topic.open = true;
+    topic.querySelector('summary').focus();
+  }
+}
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const { go, guide: topic, start } = button.dataset;
+  if (go) return navigate(go);
+  if (topic !== undefined) return showGuide(topic);
+  if (start) {
+    update({ ...run, current: start });
+    return navigate(start);
+  }
+
+  const position = findPosition(viewing);
+  switch (button.id) {
+    case 'toggle-route':
+      routeOpen = !routeOpen;
+      return render();
+    case 'clear-steps':
+      update(setActCompleted(run, position.act, false));
+      render();
+      element('bulk-check').focus();
+      return;
+    case 'primary-action': {
+      if (viewing !== run.current) {
+        update({ ...run, current: viewing });
+        return render();
+      }
+      const next = nextPosition(position);
+      update(completeStep(run, viewing, next));
+      return navigate(next);
+    }
+    case 'skip-step': {
+      const next = nextPosition(position);
+      update({ ...run, current: next });
+      return navigate(next);
+    }
+    case 'reset-run':
+      reset.returnValue = '';
+      return reset.showModal();
+  }
+});
+
+document.addEventListener('change', ({ target }) => {
+  if (target.matches('#bulk-check')) {
+    update(setActCompleted(run, findPosition(viewing).act, target.checked));
+  } else if (target.matches('[data-reward]')) {
+    update(setReward(run, target.dataset.reward, target.checked));
+  } else {
+    return;
+  }
+  render();
+});
+
+reset.addEventListener('close', () => {
+  if (reset.returnValue !== 'reset') return;
+  update(newRun(), true);
+  navigate(startingStep, true);
+});
+
+function followAddress() {
+  const id = location.hash.slice(1);
+  viewing = findPosition(id) ? id : run.current;
+  render();
+}
+
+window.addEventListener('popstate', followAddress);
+window.addEventListener('hashchange', followAddress);
+window.addEventListener('storage', ({ key }) => {
+  if (key === storageKey || key === null) {
+    ({ run, available } = readProgress(browserStorage));
+    render();
+  }
+});
+render();

@@ -1,0 +1,30 @@
+# Источники гайда по кампании Path of Exile 2
+
+Ссылки перенесены из текста ответа «Гайд по быстрому прохождению» и его веб-цитат. В этом запросе страницы, даты публикаций, содержимое видео и соответствие текущему патчу заново не проверялись. Описания материалов и оценки ниже взяты из предыдущего ответа, который ориентировался на патч **0.5.5h** по состоянию на **4 декабря 2026 года**. В предыдущем ответе видеоматериалы оценивались по опубликованным описаниям и доступным сведениям. Многочасовые записи целиком не просматривались.
+
+## Текстовые маршруты и прокачка
+
+- Уровни персонажа, штраф за разницу уровней и зоны для набора опыта. Дата в исходном ответе — 1 декабря 2026 года. [GuyThatDies — How To: Campaign EXP на Mobalytics](https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-campaign-exp)
+- Маршрут первого акта со всеми постоянными бонусами. Автор гайда описывает прохождение менее чем за 30 минут. Дата в исходном ответе — 1 декабря 2026 года. [GuyThatDies — How To Complete Act 1 на Mobalytics](https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies)
+- Навигационные подсказки для первых четырёх актов. Дата в исходном ответе — ноябрь 2026 года. [茶由良 — PoE2 Act Run Speedrunning Tips Summary (Acts 1–4)](https://note.com/poe2_tyayura/n/n47039e452d2b?hl=en)
+- Интерактивный чек-лист для второго монитора. Дата в исходном ответе — 30 ноября 2026 года. [Vtomes — Campaign Walkthrough & Leveling Checklist](https://vtomes.com/poe2/guides/leveling-guide/)
+- Прохождение с иллюстрациями и пояснениями по устройству локаций. Даты в исходном ответе — 27 ноября — 3 декабря 2026 года. Odealo — [акт I](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-1-walkthrough), [акт II](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-2-walkthrough), [акт III](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-3-walkthrough), [акт IV](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-4-walkthrough).
+- Полное текстовое прохождение. [Path of Exile 2 Campaign Full Walkthrough (0.5.5)](https://pathofexile.gg/campaign/)
+- Базы и изготовление оружия для атакующих билдов в кампании. [How To: Campaign Martial Weapons на Mobalytics](https://mobalytics.gg/poe-2/guides/campaign-martial-weapon-crafting)
+
+## Видеоруководства
+
+- Короткий разбор ориентиров. В исходном ответе указаны около 27 минут и ноябрь 2026 года. [Keyson — Campaign Layouts: Quick & Dirty Tips | PoE 2 1.0](https://www.youtube.com/watch?v=kvxQ4YA5HRI)
+- Подробный разбор первых четырёх актов. В исходном ответе указаны около 3 часов 44 минут и 1 декабря 2026 года. [A TOP SPEEDRUNNER Explains Path of Exile 2 | Complete Campaign Guide](https://www.youtube.com/watch?v=tm2qTidRc2E)
+- Видео разработчиков об изменениях навигации. Дата в исходном ответе — 13 мая 2026 года. [Grinding Gear Games — Path of Exile 2: Streamlining the Campaign](https://www.youtube.com/watch?v=miL0Ms-VwGI)
+
+## Патчи, игровые базы и отдельные справки
+
+- Анонс полного релиза. [Path of Exile 2 Full Release on December 11 PST — Steam News](https://store.steampowered.com/news/app/2694490/view/698779962638862661?l=english)
+- Обзор патчей 0.5.5–0.5.5h. [PoE2 Forge — PoE 2 Patch Notes: 0.5.5 to 0.5.5h Summary](https://poe2forge.com/guides/path-of-exile-2-patch-notes/)
+- Изменения кампании и привязка переката в 0.5.0. [Version 0.5.0 на PoE2DB](https://poe2db.tw/Version_0.5.0), [Version 0.5.0 на PoE2 Wiki](https://www.poe2wiki.net/wiki/Version_0.5.0).
+- Зоны и квесты на PoE2DB — [акт I](https://poe2db.tw/Act_1), [акт II](https://poe2db.tw/us/Act_2), [акт III](https://poe2db.tw/us/Act_3), [акт IV](https://poe2db.tw/us/Act_4).
+- Талисманы и превращения. [Talisman - Path of Exile 2 Wiki](https://www.poe2wiki.net/wiki/Talisman)
+- Уровень и справка по Azak Bog. [The Azak Bog на PoE2DB](https://poe2db.tw/The_Azak_Bog)
+- Обсуждение Azak Bog игроками. [I full cleared Azak Bog.. — форум Path of Exile](https://www.pathofexile.com/forum/view-thread/3754685)
+- Обзор структуры четвёртого акта и островов. [Definitiv Guide — Act 4 Overview](https://www.definitivguide.com/docs/PoE2/Act%204/overview)

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14191b">
+    <title>Wraeclast — помощник по кампании PoE 2</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <span class="brand-name">Wraeclast</span>
+          <span class="brand-note">Помощник по кампании PoE 2</span>
+        </div>
+      </div>
+      <button type="button" class="button" id="open-guide" data-guide="">Шпаргалка</button>
+    </header>
+
+    <main class="layout">
+      <nav id="act-tabs" class="act-tabs" aria-label="Акты"></nav>
+      <p class="patch-note" id="patch-note"></p>
+      <div class="workspace">
+        <aside class="sidebar panel" aria-labelledby="route-heading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="route-heading">Маршрут</h2>
+              <p id="route-progress"></p>
+            </div>
+            <button class="button route-toggle" type="button" id="toggle-route" aria-controls="route-body">Показать</button>
+          </div>
+          <div id="route-body" class="route-body">
+            <div class="route-controls" id="route-controls"></div>
+            <nav id="steps" class="steps" aria-label="Шаги акта"></nav>
+          </div>
+        </aside>
+
+        <section class="stage" id="stage" aria-labelledby="stage-title"></section>
+
+        <aside class="rewards panel" id="rewards" aria-labelledby="rewards-heading"></aside>
+      </div>
+      <footer class="site-footer">
+        <span id="storage-status" role="status"></span>
+        <button type="button" class="text-button" id="reset-run">Начать новый забег</button>
+      </footer>
+    </main>
+
+    <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-heading">
+      <div class="dialog-heading">
+        <h2 id="guide-heading">Шпаргалка</h2>
+        <form method="dialog"><button class="button" type="submit" value="close">Закрыть</button></form>
+      </div>
+      <div id="guide-topics" class="guide-topics"></div>
+    </dialog>
+
+    <dialog class="reset-dialog panel" id="reset-dialog" aria-labelledby="reset-heading">
+      <form method="dialog">
+        <h2 id="reset-heading">Начать новый забег?</h2>
+        <p>Отметки шагов и наград текущего забега будут сброшены.</p>
+        <div class="actions">
+          <button class="button" type="submit" value="cancel" autofocus>Отмена</button>
+          <button class="button button-primary" type="submit" value="reset">Начать заново</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript>Для работы маршрута и сохранения прогресса нужен JavaScript.</noscript>
+  </body>
+</html>
