@@ -207,15 +207,21 @@ function renderRewards(act) {
   `;
 }
 
-function sources(act) {
+function sources(act, locationSources = []) {
+  const campaignSources = [...act.sources, experienceSource, ['Анонс 1.0 от GGG', campaign.releaseSource]];
+  const groups = locationSources.length
+    ? [['Подсказка для локации', locationSources], ['Акт и кампания', campaignSources]]
+    : [['', campaignSources]];
+
   return `
     <details class="sources">
       <summary>Версия и источники</summary>
-      <p>Новый персонаж · ранний доступ ${campaign.previewPatch} · сверка материалов ${campaign.reviewedOn}. Данные ${campaign.targetPatch} требуют проверки.</p>
+      <p>Новый персонаж · обычное прохождение · ранний доступ ${campaign.previewPatch}. Сверка материалов от ${campaign.reviewedOn}. Данные ${campaign.targetPatch} требуют проверки.</p>
       ${act.notes ? `<p>${escape(act.notes)}</p>` : ''}
-      <ul>${[...act.sources, experienceSource, ['Анонс 1.0 от GGG', campaign.releaseSource]].map((link) => `
-        <li>${externalLink(link)}</li>
-      `).join('')}</ul>
+      ${groups.map(([heading, links]) => `
+        ${heading ? `<h2>${heading}</h2>` : ''}
+        <ul>${links.map((link) => `<li>${externalLink(link)}</li>`).join('')}</ul>
+      `).join('')}
     </details>
   `;
 }
@@ -244,7 +250,7 @@ function locationLevels(step) {
   `;
 }
 
-function navigationFigure(hint, act) {
+function navigationFigure(hint) {
   return `
     <figure class="navigation-map panel" aria-labelledby="navigation-heading">
       <figcaption>
@@ -269,13 +275,6 @@ function navigationFigure(hint, act) {
         </ol>
       </div>
       ${hint.tip ? `<p class="map-tip">${guideText(hint.tip)}</p>` : ''}
-      <details class="sources map-sources">
-        <summary>Источники и версия</summary>
-        <p>Акт ${act.roman} · обычное прохождение · ${campaign.previewPatch}. Сверено по источникам ${campaign.reviewedOn}. Для ${campaign.targetPatch} требуется сверка.</p>
-        <ul>${hint.sources.map(([title, url]) => `
-          <li><a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(title)}</a></li>
-        `).join('')}</ul>
-      </details>
     </figure>
   `;
 }
@@ -348,12 +347,12 @@ function renderStage(position) {
         </div>
       </div>
     </article>
-    ${hint ? navigationFigure(hint, act) : ''}
+    ${hint ? navigationFigure(hint) : ''}
     ${tip ? `<aside class="step-tip">
       <div><strong>${escape(tip.label)}</strong><p>${guideText(tip.summary)}</p></div>
       <button type="button" class="text-button" data-guide="${step.tip}">Подробнее</button>
     </aside>` : ''}
-    ${sources(act)}
+    ${sources(act, hint?.sources)}
   `;
   if (hint) drawNavigationMap(element('navigation-canvas'), hint);
 }

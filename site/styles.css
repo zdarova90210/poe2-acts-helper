@@ -307,6 +307,8 @@ input[type='checkbox'] { width: 1.05rem; height: 1.05rem; margin: .15rem 0 0; ac
 .sources { color: var(--muted); margin: .8rem .25rem; font-size: .875rem; }
 .sources summary { cursor: pointer; }
 .sources p, .sources ul { margin: .6rem 0; }
+.sources h2 { font-size: inherit; }
+.sources h2 + ul { margin-top: .2rem; }
 
 .navigation-map { margin: .8rem 0 0; padding: .9rem 1rem; }
 .map-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .75rem; }
@@ -347,7 +349,6 @@ input[type='checkbox'] { width: 1.05rem; height: 1.05rem; margin: .15rem 0 0; ac
   font-weight: 700;
   line-height: 1;
 }
-.map-sources { margin: .7rem 0 0; }
 .map-tip { margin-top: .65rem; padding-top: .6rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem; }
 .reward-totals {
   display: grid;
