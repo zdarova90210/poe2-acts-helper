@@ -1,13 +1,13 @@
+import { actTwoNavigation } from './act-2-navigation.js';
+import { source } from './source-link.js';
+
 const layoutGuide = 'https://mobalytics.gg/poe-2/guides/campaign-layout-act-1';
 const speedrunNotes = 'https://note.com/poe2_tyayura/n/n47039e452d2b?hl=en';
 const actGuide = 'https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies';
 const actDatabase = 'https://poe2db.tw/Act_1';
 
-function source(label, page, phrase) {
-  return [label, `${page}#:~:text=${encodeURIComponent(phrase).replaceAll('-', '%2D')}`];
-}
-
 export const navigation = {
+  ...actTwoNavigation,
   riverbank: {
     title: 'Вдоль реки к выходу',
     caption: 'Следуй вдоль реки. Оружие и большой сундук с камнем встретятся до босса.',

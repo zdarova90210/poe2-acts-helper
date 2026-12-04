@@ -551,26 +551,26 @@ Una's Lute — +2 пассивных очка
 
 | Локация              | Уровень персонажа | Что делать и как ориентироваться                                                   |
 | -------------------- | ----------------- | ---------------------------------------------------------------------------------- |
-| Vastiri Outskirts    | 13–14             | Вдоль стены к Rathbreaker. В лагере забрать саппорт второго уровня                 |
+| Vastiri Outskirts    | 13–14             | Копья на земле ведут к Rathbreaker. Саппорт в лагере можно взять по пути            |
 | Ardura Caravan       | 14                | Проверить торговцев. Обновить оружие при возможности                               |
 | Mawdun Quarry        | 14–15             | После моста двигаться через открытую область по диагонали. Ищи выход с checkpoint  |
-| Mawdun Mine          | 15–16             | Следуй вдоль путей и периметра. Убей Rudja, освободи Risu                          |
-| Traitor's Passage    | 16                | Указатели на стенах помогают найти Balbala. Её можно оставить на потом             |
+| Mawdun Mine          | 15–16             | Ищи рельсы и обломки повозки у подхода к боссу. Убей Rudja, освободи Risu            |
+| Traitor's Passage    | 16                | Бумажные печати ведут к Balbala, другая ветка — к The Halani Gates                  |
 | The Halani Gates     | 17                | Продвигайся по линейной локации вместе с Asala, победи Jamanra                     |
-| Mastodon Badlands    | 18                | Обход периметра, Fossilised Monument с саппортом, вход в Bone Pits                 |
+| Mastodon Badlands    | 18                | Обход периметра, Bone Effigy с саппортом, вход в The Bone Pits                      |
 | The Bone Pits        | 19                | От костяной арки двигайся в противоположный конец. Убей двух боссов и забери бивни |
 | Keth                 | 19–20             | Найди Kabala. Змеи служат полезным ориентиром к боссу                              |
 | The Lost City        | 20–21             | Ищи мосты между участками локации. Spirit Gem при необходимости                    |
-| Buried Shrines       | 21–22             | Убивай синие группы на мостах, победи Azarian, забери Essence of Water             |
+| Buried Shrines       | 21–22             | Зачисти синие группы на мостах, победи Azarian. Используй Everburning Cinders на Halani и забери Essence of Water |
 | Valley of the Titans | 22–23             | Активируй три печати. Выполни Ancient Vows                                         |
-| Titan Grotto         | 23–24             | Убей Zalmarath и забери Flame Ruby                                                 |
+| The Titan Grotto     | 23–24             | Убей Zalmarath и забери The Flame Ruby                                             |
 | Ardura Caravan       | 24                | Собери Horn of the Vastiri, вернись к песчаной буре и используй рог                |
 | Deshar               | 24–25             | Найди Final Letter. Фарми плотные группы                                           |
 | Path of Mourning     | 25–26             | Продвигайся к Spires of Deshar                                                     |
 | Spires of Deshar     | 25–27             | Найди Sisters of Garukhan и убей Tor Gul                                           |
 | The Dreadnought      | 26–30             | Добирай опыт при необходимости. Убей Jamanra                                       |
 
-Маршрут и ориентиры. [Odealo — акт II](https://www.odealo.com/articles/path-of-exile-2-campaign-guide-act-2-walkthrough), [PoE2DB — акт II](https://poe2db.tw/us/Act_2).
+После освобождения Risu поговори с ней и Sekhema Asala в караване, затем сразу выбери Traitor’s Passage на Desert Map. Маршрут и ориентиры сверены 4 декабря 2026 года для обычной кампании 0.5.5h. [Odealo — маршрут и карты](https://odealo.com/articles/path-of-exile-2-campaign-guide-act-2-walkthrough), [GuyThatDies — прохождение от 1 декабря](https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-complete-act-2), [PoE2DB — акт II](https://poe2db.tw/us/Act_2).
 
 ### 6.1. В каком порядке проходить три сюжетные ветки
 
@@ -578,7 +578,7 @@ Una's Lute — +2 пассивных очка
 
 1. Mastodon Badlands → Bone Pits → Mastodon Tusks.
 2. Keth → Lost City → Buried Shrines → Essence of Water.
-3. Valley of the Titans → Titan Grotto → Flame Ruby.
+3. Valley of the Titans → The Titan Grotto → The Flame Ruby.
 
 **Horn of the Vastiri** открывает дальнейший сюжетный маршрут.
 
@@ -596,9 +596,9 @@ Una's Lute — +2 пассивных очка
 
 ### 6.3. Ancient Vows
 
-Во время прохождения Keth и Bone Pits собирай реликвии соответствующих кланов. Затем вставь их в алтарь возле waypoint в Valley of the Titans.
+В The Bone Pits убивай гиен ради Sun Clan Relic, а в Keth — змей ради Kabala Clan Relic. Вставь обе реликвии в Medallion возле путевой точки в Valley of the Titans.
 
-Бонусы связаны с дополнительным слотом и эффективностью чармов. Выбор можно изменить позднее.
+После выбора получишь +1 слот для чарма и один из двух бонусов — к получаемым зарядам или к длительности действия. Выбор можно изменить у Medallion. [Odealo — Ancient Vows](https://odealo.com/articles/path-of-exile-2-campaign-guide-act-2-walkthrough#:~:text=Place%20both%20the%20Sun%20Clan%20Relic).
 
 Специально долго фармить недостающую реликвию, если персонаж уже уверенно проходит акт, необязательно — всегда можно вернуться.
 
@@ -623,7 +623,7 @@ Una's Lute — +2 пассивных очка
 - [ ] Kabala — +2 Passive Points
 - [ ] Final Letter — +2 Passive Points
 - [ ] Sisters of Garukhan — +10% Lightning Resistance
-- [ ] Ancient Vows — бонус чармов
+- [ ] Ancient Vows — +1 слот для чарма и бонус на выбор
 - [ ] Trial of the Sekhemas — первые 2 Ascendancy Points
 
 <a id="act-iii"></a>
